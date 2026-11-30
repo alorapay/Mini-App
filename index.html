@@ -68,7 +68,7 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <input id="regName" class="input" placeholder="Full Name">
 <input id="regMobile" class="input" type="tel" placeholder="Mobile Number">
 <input id="regPass" class="input" type="password" placeholder="Password">
-<div class="title">Registration Fee: ৳300</div>
+<div class="title">Registration Fee: ৳150</div>
 <div class="methods">
 <button class="method selected" id="bkashBtn" onclick="choosePay('bKash')">bKash</button>
 <button class="method" id="nagadBtn" onclick="choosePay('Nagad')">Nagad</button>
@@ -83,9 +83,9 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
   </div>
   <small id="payProvider">bKash</small>
 </div>
-<input id="regTrx" class="input" placeholder="300 টাকা পাঠানোর Transaction ID">
+<input id="regTrx" class="input" placeholder="১৫০ টাকা পাঠানোর Transaction ID">
 <input id="regRef" class="input" placeholder="Referral Code (Optional)">
-<div class="notice">প্রথমে ৳৩০০ Send Money করুন। Transaction ID জমা দিন। Admin যাচাই করে Account Active করবেন।</div>
+<div class="notice">প্রথমে ৳১৫০ Send Money করুন। Transaction ID জমা দিন। Admin যাচাই করে Account Active করবেন।</div>
 <button class="btn full" onclick="register()">Submit Registration</button>
 </div>
 <button class="link" onclick="show('login')">Already have an account? Login</button>
@@ -109,7 +109,7 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <div class="stat"><small>Your Referrals</small><strong id="refCount">0</strong></div>
 </div>
 <div class="card"><div class="row"><b>Daily Tasks</b><button class="link" onclick="show('tasks')">See All</button></div><div id="homeTasks"></div></div>
-<div class="card"><b>Refer & Earn</b><p class="muted">বন্ধুকে Refer করুন। তার ৳৩০০ Deposit Admin Approve হলে Referral Bonus যোগ হবে।</p><button class="btn full" onclick="show('refer')">Refer Friends</button></div>
+<div class="card"><b>Refer & Earn</b><p class="muted">বন্ধুকে Refer করুন। তার ৳১৫০ Deposit Admin Approve হলে Referral Bonus যোগ হবে।</p><button class="btn full" onclick="show('refer')">Refer Friends</button></div>
 </section>
 
 <section id="tasks" class="screen">
@@ -142,7 +142,7 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 </section>
 
 <section id="withdraw" class="screen">
-<h2>Withdraw</h2><div class="hero"><small>Available Balance</small><div class="balance" id="withdrawBalance">৳0</div><small>Minimum Withdraw ৳500</small></div>
+<h2>Withdraw</h2><div class="hero"><small>Available Balance</small><div class="balance" id="withdrawBalance">৳0</div><small>Minimum Withdraw ৳ 300</small></div>
 <div class="card">
 <input id="withdrawAmount" class="input" type="number" min="500" placeholder="Withdraw Amount">
 <div class="methods"><button class="method selected" id="wBkash" onclick="chooseWithdraw('bKash')">bKash Personal</button><button class="method" id="wNagad" onclick="chooseWithdraw('Nagad')">Nagad Personal</button></div>
