@@ -311,7 +311,7 @@ async function loadHome(){
 }
 function taskHTML(t){
  const done=!!t.completed;
- return `<div class="task"><div class="task-icon">🎯</div><div class="task-info"><b>${escapeHTML(t.title||"Daily Task")}</b><small>Reward ৳${Number(t.reward||10)}</small></div><button class="btn ${done?"light":""}" ${done?"disabled":""} onclick="openTask('${escapeAttr(t.id)}')">${done?"Completed":"Start"}</button></div>`;
+ return `<div class="task"><div class="task-icon">🎯</div><div class="task-info"><b>${escapeHTML(t.title||"Daily Task")}</b><small>Reward ৳${Number(t.reward||5)}</small></div><button class="btn ${done?"light":""}" ${done?"disabled":""} onclick="openTask('${escapeAttr(t.id)}')">${done?"Completed":"Start"}</button></div>`;
 }
 function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escapeAttr(s){return String(s??"").replace(/['"\\]/g,"")}
