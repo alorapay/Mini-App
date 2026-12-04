@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -43,11 +44,19 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 .tabs{display:flex;gap:6px;overflow:auto;margin-bottom:12px}.tab{white-space:nowrap;border:1px solid #e5d8ff;border-radius:20px;background:white;color:var(--p);padding:9px 12px;font-size:12px;font-weight:800}
 .tab.active{background:var(--p);color:white}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:70px;background:white;border-top:1px solid #eadfff;display:flex;justify-content:space-around;align-items:center;z-index:10}
-.bottom button{border:0;background:none;color:#887b9e;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bottom button.active{color:var(--p)}.bottom span{font-size:21px}
+.bottom button{border:0;background:none;color:#887b9e;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bottom button.active{color:var(--p)}.bottom span{font-size:20px}
 .item{padding:12px 0;border-bottom:1px solid #eee7f7;font-size:13px}
 .item:last-child{border:0}.status{font-weight:900;color:#b07900}.empty{text-align:center;color:var(--muted);padding:22px}
 .hidden{display:none!important}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.home-actions .btn{width:100%;margin:0}
+.vip-card{border:1px solid #eadfff;border-radius:17px;background:white;padding:15px;margin:12px 0}
+.vip-card h3{margin:0 0 8px;color:var(--p)}
+.vip-price{font-size:24px;font-weight:900;color:var(--p);margin:8px 0}
+.vip-card p{font-size:13px;color:var(--muted);margin:6px 0}
+.vip-current{background:#fff5d9;color:#805900;border-radius:10px;padding:9px;font-size:12px;font-weight:900}
+@media(max-width:360px){.bottom button{font-size:9px}.bottom span{font-size:18px}}
 </style>
 </head>
 <body>
@@ -74,14 +83,12 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <button class="method" id="nagadBtn" onclick="choosePay('Nagad')">Nagad</button>
 </div>
 <div class="numberbox">
-  <small>Send Money to Personal Number</small>
-  <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
-    <h3 id="payNumber">Loading...</h3>
-    <button type="button" onclick="copyPaymentNumber()" style="padding:8px 12px;border:0;border-radius:8px;background:#3B14A7;color:white;">
-      Copy
-    </button>
-  </div>
-  <small id="payProvider">bKash</small>
+<small>Send Money to Personal Number</small>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+<h3 id="payNumber">Loading...</h3>
+<button type="button" onclick="copyPaymentNumber()" style="padding:8px 12px;border:0;border-radius:8px;background:#3B14A7;color:white;">Copy</button>
+</div>
+<small id="payProvider">bKash</small>
 </div>
 <input id="regTrx" class="input" placeholder="১৫০ টাকা পাঠানোর Transaction ID">
 <input id="regRef" class="input" placeholder="Referral Code (Optional)">
@@ -101,19 +108,83 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 
 <section id="home" class="screen">
 <div class="profile"><div class="avatar">👤</div><div class="profile-info"><b id="userName">User</b><small id="userId">ID: --</small></div><span class="badge" id="accountStatus">Pending</span></div>
-<div class="hero"><div class="row"><span>Available Balance</span><span>৳ BDT</span></div><div class="balance" id="balance">৳0.00</div><button class="btn gold" onclick="show('withdraw')">Withdraw</button></div>
+<div class="hero">
+<div class="row"><span>Available Balance</span><span>৳ BDT</span></div>
+<div class="balance" id="balance">৳0.00</div>
+<div class="home-actions">
+<button class="btn gold" onclick="show('deposit')">＋ Deposit</button>
+<button class="btn light" onclick="show('withdraw')">Withdraw</button>
+</div>
+</div>
 <div class="grid2">
 <div class="stat"><small>Today's Income</small><strong id="todayIncome">৳0</strong></div>
 <div class="stat"><small>Total Income</small><strong id="totalIncome">৳0</strong></div>
 <div class="stat"><small>Today's Tasks</small><strong id="taskCount">0/6</strong></div>
 <div class="stat"><small>Your Referrals</small><strong id="refCount">0</strong></div>
 </div>
+<div class="card">
+<div class="row"><b>VIP Membership</b><button class="link" onclick="show('vip')">View VIP</button></div>
+<p class="muted" id="homeVipLevel">Your current level: Normal</p>
+<button class="btn full" onclick="show('vip')">Explore VIP Plans</button>
+</div>
 <div class="card"><div class="row"><b>Daily Tasks</b><button class="link" onclick="show('tasks')">See All</button></div><div id="homeTasks"></div></div>
 <div class="card"><b>Refer & Earn</b><p class="muted">বন্ধুকে Refer করুন। তার ৳১৫০ Deposit Admin Approve হলে Referral Bonus যোগ হবে।</p><button class="btn full" onclick="show('refer')">Refer Friends</button></div>
 </section>
 
+<section id="deposit" class="screen">
+<h2>Deposit</h2>
+<div class="hero"><small>Available Balance</small><div class="balance" id="depositBalance">৳0.00</div><small>Minimum Deposit ৳100</small></div>
+<div class="card">
+<h3>Payment Method</h3>
+<div class="methods">
+<button class="method selected" id="dBkash" onclick="chooseDeposit('bKash')">bKash</button>
+<button class="method" id="dNagad" onclick="chooseDeposit('Nagad')">Nagad</button>
+</div>
+<div class="numberbox">
+<small>Send Money to this Personal Number</small>
+<div class="row"><h3 id="depositPayNumber">Loading...</h3><button class="btn" onclick="copyDepositNumber()">Copy</button></div>
+<small id="depositPayProvider">bKash Personal</small>
+</div>
+<input id="depositAmount" class="input" type="number" min="100" placeholder="Deposit Amount (Minimum ৳100)">
+<input id="depositTrx" class="input" placeholder="Transaction ID">
+<div class="notice">প্রথমে উপরের নম্বরে Send Money করুন। এরপর Amount ও Transaction ID দিয়ে Submit করুন। Admin যাচাই করে Deposit Approve করবেন। ভুল Transaction ID দিলে Request Reject হতে পারে।</div>
+<button class="btn full" onclick="submitDeposit()">Submit Deposit Request</button>
+</div>
+</section>
+
+<section id="vip" class="screen">
+<h2>VIP Membership</h2>
+<div class="hero">
+<h2>Upgrade Your Account</h2>
+<p>VIP Level অনুযায়ী প্রতি Task-এ বেশি Reward পাবেন।</p>
+<div class="vip-current" id="vipCurrent">Current Level: Normal</div>
+</div>
+<div class="vip-card">
+<h3>⭐ VIP 1</h3>
+<div class="vip-price">৳500</div>
+<p>প্রতি Task Reward: ৳10</p>
+<p>৬টি Task সম্পন্ন করলে সর্বোচ্চ ৳60/দিন</p>
+<button class="btn full" id="vipBuy1" onclick="buyVIP(1)">Buy VIP 1</button>
+</div>
+<div class="vip-card">
+<h3>💎 VIP 2</h3>
+<div class="vip-price">৳1,000</div>
+<p>প্রতি Task Reward: ৳20</p>
+<p>৬টি Task সম্পন্ন করলে সর্বোচ্চ ৳120/দিন</p>
+<button class="btn full" id="vipBuy2" onclick="buyVIP(2)">Buy VIP 2</button>
+</div>
+<div class="vip-card">
+<h3>👑 VIP 3</h3>
+<div class="vip-price">৳2,000</div>
+<p>প্রতি Task Reward: ৳45</p>
+<p>৬টি Task সম্পন্ন করলে সর্বোচ্চ ৳270/দিন</p>
+<button class="btn full" id="vipBuy3" onclick="buyVIP(3)">Buy VIP 3</button>
+</div>
+<div class="notice">VIP কেনার আগে আপনার Balance যাচাই করুন। VIP Purchase সফল হলে নির্ধারিত টাকা Balance থেকে কাটা হবে।</div>
+</section>
+
 <section id="tasks" class="screen">
-<h2>Daily Tasks</h2><div class="notice">প্রতিদিন ৬টি Task। প্রতিটি সফলভাবে যাচাই হলে ৳৫। বাংলাদেশ সময় রাত ১২টায় Task Reset হবে।</div>
+<h2>Daily Tasks</h2><div class="notice">প্রতিদিন ৬টি Task। প্রতিটি সফলভাবে যাচাই হলে Reward যোগ হবে। বাংলাদেশ সময় রাত ১২টায় Task Reset হবে।</div>
 <div class="card"><div id="taskList"></div></div>
 </section>
 
@@ -123,7 +194,7 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <div id="questionText" class="numberbox">Task question will load here.</div>
 <div id="answerOptions"></div>
 <button class="btn full" onclick="submitTask()">Submit Answer</button>
-<p class="muted">সঠিক উত্তর যাচাই হলে ৳৫ যোগ হবে।</p>
+<p class="muted">সঠিক উত্তর যাচাই হলে Reward যোগ হবে।</p>
 </div>
 </section>
 
@@ -142,7 +213,7 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 </section>
 
 <section id="withdraw" class="screen">
-<h2>Withdraw</h2><div class="hero"><small>Available Balance</small><div class="balance" id="withdrawBalance">৳0</div><small>Minimum Withdraw ৳ 300</small></div>
+<h2>Withdraw</h2><div class="hero"><small>Available Balance</small><div class="balance" id="withdrawBalance">৳0</div><small>Minimum Withdraw ৳300</small></div>
 <div class="card">
 <input id="withdrawAmount" class="input" type="number" min="300" placeholder="Withdraw Amount">
 <div class="methods"><button class="method selected" id="wBkash" onclick="chooseWithdraw('bKash')">bKash Personal</button><button class="method" id="wNagad" onclick="chooseWithdraw('Nagad')">Nagad Personal</button></div>
@@ -167,11 +238,9 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <div class="item">User ID: <b id="profileId">--</b></div>
 <div class="item">Account Status: <b id="profileStatus">--</b></div>
 <div class="item">Referral Code: <b id="profileCode">--</b></div>
-<button type="button"
-  onclick="window.open('https://t.me/AloraPayOfficial','_blank')"
-  style="width:100%;display:block;padding:14px;margin:10px 0;border:1px solid #e5d8ff;border-radius:13px;background:#f1eaff;color:#3B14A7;font-size:15px;font-weight:900;">
-  📢 Officials Channel
-</button>
+<div class="item">VIP Level: <b id="profileVip">Normal</b></div>
+<button type="button" onclick="show('vip')" class="btn light full">View VIP Membership</button>
+<button type="button" onclick="window.open('https://t.me/AloraPayOfficial','_blank')" style="width:100%;display:block;padding:14px;margin:10px 0;border:1px solid #e5d8ff;border-radius:13px;background:#f1eaff;color:#3B14A7;font-size:15px;font-weight:900;">📢 Officials Channel</button>
 <button class="btn light full" onclick="logout()">Logout</button>
 </div>
 </section>
@@ -180,15 +249,17 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <button class="active" onclick="navigate('home',this)"><span>⌂</span>Home</button>
 <button onclick="navigate('tasks',this)"><span>▣</span>Tasks</button>
 <button onclick="navigate('refer',this)"><span>♧</span>Refer</button>
+<button onclick="navigate('vip',this)"><span>💎</span>VIP</button>
 <button onclick="navigate('leaderboard',this)"><span>🏆</span>Top 10</button>
 <button onclick="navigate('profile',this)"><span>♙</span>Profile</button>
 </nav>
 </div>
+
 <script>
 const API="https://alorapayapi.sagor00007sagor.workers.dev";
 const $=id=>document.getElementById(id);
 let token=localStorage.getItem("alora_token")||"";
-let user=null,config={},paymentMethod="bKash",withdrawMethod="bKash",activeTask=null,historyType="deposit";
+let user=null,config={},paymentMethod="bKash",depositMethod="bKash",withdrawMethod="bKash",activeTask=null,historyType="deposit";
 let tasks=[];
 
 async function api(path,method="GET",data=null){
@@ -203,13 +274,15 @@ function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  $(id).classList.add("active");
  $("bottomNav").style.display=["welcome","login","register"].includes(id)?"none":"flex";
- if(["home","tasks","refer","leaderboard","withdraw","history","profile"].includes(id)&&!token){show("login");return}
+ if(["home","tasks","refer","leaderboard","withdraw","history","profile","deposit","vip","taskDetail"].includes(id)&&!token){show("login");return}
  if(id==="home")loadHome();
  if(id==="tasks")loadTasks();
  if(id==="refer")loadReferral();
  if(id==="leaderboard")loadLeaderboard();
  if(id==="history")loadHistory(historyType);
- if(id==="withdraw")loadHome();
+ if(id==="withdraw"||id==="deposit")loadMe().catch(e=>console.error(e));
+ if(id==="deposit")updateDepositNumber();
+ if(id==="vip")loadVIP();
 }
 function navigate(id,btn){document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");show(id)}
 function toggleMenu(){if(!token){show("login");return}show("profile")}
@@ -219,8 +292,15 @@ function msg(e){alert(e.message||"সমস্যা হয়েছে। আ�
 
 async function loadConfig(){
  try{config=await api("/api/config");}
- catch(e){console.error(e)}
+ catch(e){console.error("Config error:",e)}
  updatePaymentNumber();
+ updateDepositNumber();
+}
+function getPaymentNumber(method){
+ if(method==="bKash"){
+  return config.bkash_number||config.BKASH_NUMBER||config.payment_number||config.PAYMENT_NUMBER||"";
+ }
+ return config.nagad_number||config.NAGAD_NUMBER||"";
 }
 function choosePay(method){
  paymentMethod=method;
@@ -229,38 +309,35 @@ function choosePay(method){
  updatePaymentNumber();
 }
 function updatePaymentNumber(){
- const number=paymentMethod==="bKash"?(config.bkash_number||config.payment_number):(config.nagad_number||"");
+ const number=getPaymentNumber(paymentMethod);
  $("payNumber").textContent=number||"Admin-এর Worker Config-এ নম্বর সেট করতে হবে";
  $("payProvider").textContent=paymentMethod+" Personal";
 }
-  async function copyPaymentNumber() {
-  const number = $("payNumber").textContent.trim();
-
-  if (!number || number === "Loading..." || number.includes("সেট করতে হবে")) {
-    return alert("Payment number পাওয়া যায়নি!");
-  }
-
-  try {
-    const input = document.createElement("textarea");
-    input.value = number;
-    input.style.position = "fixed";
-    input.style.opacity = "0";
-    document.body.appendChild(input);
-    input.select();
-    input.setSelectionRange(0, 99999);
-
-    const copied = document.execCommand("copy");
-    input.remove();
-
-    if (copied) {
-      alert("নম্বর কপি হয়েছে! ✅");
-    } else {
-      alert("কপি হয়নি। নম্বরটি হাতে কপি করুন।");
-    }
-  } catch (e) {
-    alert("কপি করা যায়নি।");
-  }
+function chooseDeposit(method){
+ depositMethod=method;
+ $("dBkash").classList.toggle("selected",method==="bKash");
+ $("dNagad").classList.toggle("selected",method==="Nagad");
+ updateDepositNumber();
 }
+function updateDepositNumber(){
+ if(!$("depositPayNumber"))return;
+ const number=getPaymentNumber(depositMethod);
+ $("depositPayNumber").textContent=number||"Payment number পাওয়া যায়নি";
+ $("depositPayProvider").textContent=depositMethod+" Personal";
+}
+async function copyNumber(number){
+ if(!number||number.includes("পাওয়া যায়নি")||number.includes("সেট করতে হবে"))return alert("Payment number পাওয়া যায়নি!");
+ try{
+  const input=document.createElement("textarea");
+  input.value=number;input.style.position="fixed";input.style.opacity="0";
+  document.body.appendChild(input);input.select();input.setSelectionRange(0,99999);
+  const copied=document.execCommand("copy");input.remove();
+  alert(copied?"নম্বর কপি হয়েছে! ✅":"কপি হয়নি। নম্বর হাতে কপি করুন।");
+ }catch(e){alert("কপি করা যায়নি।")}
+}
+function copyPaymentNumber(){copyNumber($("payNumber").textContent.trim())}
+function copyDepositNumber(){copyNumber($("depositPayNumber").textContent.trim())}
+
 function chooseWithdraw(method){
  withdrawMethod=method;
  $("wBkash").classList.toggle("selected",method==="bKash");
@@ -269,7 +346,7 @@ function chooseWithdraw(method){
 async function register(){
  const full_name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),password=$("regPass").value,transaction_id=$("regTrx").value.trim(),referral_code=$("regRef").value.trim();
  if(!full_name||!mobile||!password||!transaction_id)return alert("সব তথ্য পূরণ করুন।");
- if(password.length<6)return alert("Password কমপক্ষে ৬ অক্ষরের দিন।");
+ if(password.length<8)return alert("Password কমপক্ষে ৮ অক্ষরের দিন।");
  try{
   const r=await api("/api/register","POST",{full_name,mobile,password,transaction_id,payment_method:paymentMethod,referral_code});
   if(r.token){token=r.token;localStorage.setItem("alora_token",token)}
@@ -284,6 +361,32 @@ async function login(){
   localStorage.setItem("alora_token",token);await loadMe();show("home");
  }catch(e){msg(e)}
 }
+function currentVIP(){
+ return Number(user?.vip_level||0);
+}
+function vipName(level){
+ return level>0?"VIP "+level:"Normal";
+}
+function updateVIPDisplay(){
+ const level=currentVIP();
+ const name=vipName(level);
+ if($("profileVip"))$("profileVip").textContent=name;
+ if($("homeVipLevel"))$("homeVipLevel").textContent="Your current level: "+name;
+ if($("vipCurrent"))$("vipCurrent").textContent="Current Level: "+name;
+ [1,2,3].forEach(n=>{
+  const b=$("vipBuy"+n);
+  if(!b)return;
+  if(level>=n){
+   b.textContent=n===level?"Your Current Plan":"Already Unlocked";
+   b.disabled=true;
+   b.style.opacity=".65";
+  }else{
+   b.textContent="Buy VIP "+n;
+   b.disabled=false;
+   b.style.opacity="1";
+  }
+ });
+}
 async function loadMe(){
  const r=await api("/api/me");user=r.user||r;
  const balance=Number(user.balance||0);
@@ -292,13 +395,17 @@ async function loadMe(){
  $("accountStatus").textContent=user.payment_status||"Pending";
  $("balance").textContent=money(balance);
  $("withdrawBalance").textContent=money(balance);
+ $("depositBalance").textContent=money(balance);
  $("profileName").textContent=user.full_name||"--";
  $("profileMobile").textContent="Mobile: "+(user.mobile||"--");
  $("profileId").textContent=user.id||"--";
  $("profileStatus").textContent=user.payment_status||"Pending";
  $("refCode").textContent=user.referral_code||"--";
+ $("profileCode").textContent=user.referral_code||"--";
  $("totalIncome").textContent=money(r.stats?.total_income);
  $("todayIncome").textContent=money(r.stats?.today_income);
+ updateVIPDisplay();
+ return r;
 }
 async function loadHome(){
  try{
@@ -309,9 +416,7 @@ async function loadHome(){
    $("taskCount").textContent=(t.value.completed_today||0)+"/6";
    $("homeTasks").innerHTML=tasks.slice(0,3).map(taskHTML).join("")||'<div class="empty">No tasks available</div>';
   }
-  if(r.status==="fulfilled"){
-   $("refCount").textContent=r.value.total_referrals||0;
-  }
+  if(r.status==="fulfilled")$("refCount").textContent=r.value.total_referrals||0;
  }catch(e){console.error(e)}
 }
 function taskHTML(t){
@@ -324,9 +429,7 @@ async function loadTasks(){
  try{
   const r=await api("/api/tasks/today");tasks=r.tasks||[];
   $("taskList").innerHTML=tasks.map(taskHTML).join("")||'<div class="empty">আজকের Task এখনো পাওয়া যায়নি।</div>';
- }catch(e){
-  $("taskList").innerHTML='<div class="empty">'+escapeHTML(e.message)+'</div>';
- }
+ }catch(e){$("taskList").innerHTML='<div class="empty">'+escapeHTML(e.message)+'</div>'}
 }
 async function openTask(id){
  try{
@@ -357,8 +460,8 @@ async function loadReferral(){
   $("refLink").textContent=link;
  }catch(e){$("refLink").textContent="Referral API চালু নেই"}
 }
-function copyText(id){navigator.clipboard.writeText($(id).textContent).then(()=>alert("Copied"))}
-function copyReferral(){navigator.clipboard.writeText($("refLink").textContent).then(()=>alert("Referral link copied"))}
+function copyText(id){navigator.clipboard.writeText($(id).textContent).then(()=>alert("Copied")).catch(()=>alert("Copy করা যায়নি"))}
+function copyReferral(){navigator.clipboard.writeText($("refLink").textContent).then(()=>alert("Referral link copied")).catch(()=>alert("Copy করা যায়নি"))}
 function shareReferral(){
  const link=$("refLink").textContent;
  if(navigator.share)navigator.share({title:"Alora Pay",text:"Join Alora Pay using my referral link",url:link});
@@ -383,9 +486,40 @@ async function requestWithdraw(){
   $("withdrawAmount").value="";$("withdrawNumber").value="";
   await loadMe();
  }catch(e){
- if(e.message==="Insufficient Balance")return alert("Insufficient Balance");
+  if(e.message==="Insufficient Balance")return alert("Insufficient Balance");
   msg(e);
  }
+}
+async function submitDeposit(){
+ const amount=Number($("depositAmount").value);
+ const transaction_id=$("depositTrx").value.trim();
+ if(!Number.isFinite(amount)||amount<100)return alert("Minimum Deposit ৳100");
+ if(!transaction_id)return alert("Transaction ID দিন");
+ if(!confirm(money(amount)+" Deposit Request Submit করবেন?"))return;
+ try{
+  const r=await api("/api/deposit","POST",{amount,method:depositMethod,transaction_id});
+  alert(r.message||"Deposit request submitted. Admin approval pending.");
+  $("depositAmount").value="";
+  $("depositTrx").value="";
+  show("home");
+ }catch(e){msg(e)}
+}
+async function buyVIP(level){
+ const plans={1:500,2:1000,3:2000};
+ const price=plans[level];
+ if(!price)return alert("Invalid VIP Plan");
+ if(currentVIP()>=level)return alert("এই VIP Level ইতিমধ্যে আপনার আছে।");
+ if(!confirm("VIP "+level+" কিনতে ৳"+price+" Balance থেকে কাটা হবে। Continue করবেন?"))return;
+ try{
+  const r=await api("/api/vip/purchase","POST",{vip_level:level});
+  alert(r.message||"VIP Purchase Successful!");
+  await loadMe();
+  show("vip");
+ }catch(e){msg(e)}
+}
+async function loadVIP(){
+ try{await loadMe()}catch(e){console.error(e)}
+ updateVIPDisplay();
 }
 function historyTab(type,btn){
  historyType=type;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");loadHistory(type);
@@ -403,7 +537,10 @@ async function logout(){
 }
 async function start(){
  await loadConfig();
- if(token){try{await loadMe();show("home")}catch(e){token="";localStorage.removeItem("alora_token");show("welcome")}}
+ if(token){
+  try{await loadMe();show("home")}
+  catch(e){token="";localStorage.removeItem("alora_token");show("welcome")}
+ }
  const ref=new URLSearchParams(location.search).get("ref");
  if(ref&&$("regRef"))$("regRef").value=ref;
 }
@@ -411,4 +548,3 @@ start();
 </script>
 </body>
 </html>
-
