@@ -265,7 +265,8 @@ const $=id=>document.getElementById(id);
 let token=localStorage.getItem("alora_token")||"";
 let user=null,config={},paymentMethod="bKash",depositMethod="bKash",withdrawMethod="bKash",activeTask=null,historyType="deposit";
 let tasks=[];
-
+let withdrawMinimum=300;
+let withdrawPending=false;
 async function api(path,method="GET",data=null){
  const headers={"Content-Type":"application/json"};
  if(token)headers.Authorization="Bearer "+token;
@@ -284,7 +285,13 @@ function show(id){
  if(id==="refer")loadReferral();
  if(id==="leaderboard")loadLeaderboard();
  if(id==="history")loadHistory(historyType);
- if(id==="withdraw"||id==="deposit")loadMe().catch(e=>console.error(e));
+ if(id==="withdraw"){
+ loadMe()
+  .then(()=>loadWithdrawRules())
+  .catch(e=>console.error(e));
+}
+
+if(id==="deposit")loadMe().catch(e=>console.error(e));
  if(id==="deposit")updateDepositNumber();
  if(id==="vip")loadVIP();
 }
@@ -338,6 +345,47 @@ async function copyNumber(number){
   const copied=document.execCommand("copy");input.remove();
   alert(copied?"নম্বর কপি হয়েছে! ✅":"কপি হয়নি। নম্বর হাতে কপি করুন।");
  }catch(e){alert("কপি করা যায়নি।")}
+}
+ async function loadWithdrawRules(){
+ const level=currentVIP();
+
+ const minimums={
+  0:[300,700,1200],
+  1:[800,1200,1800],
+  2:[1200,1800,2500],
+  3:[1800,2800,4000]
+ };
+
+ try{
+  const r=await api("/api/history/withdrawals");
+  const history=r.history||r.items||[];
+
+  const approved=history.filter(x=>
+   String(x.status||"").toLowerCase()==="approved"
+  ).length;
+
+  withdrawPending=history.some(x=>
+   String(x.status||"").toLowerCase()==="pending"
+  );
+
+  const tier=minimums[Math.min(Math.max(level,0),3)];
+  withdrawMinimum=tier[Math.min(approved,2)];
+
+  $("withdrawMinimumText").textContent=
+   "Minimum Withdraw ৳"+withdrawMinimum;
+
+  if(withdrawPending){
+   $("withdrawMinimumText").textContent+=
+    " • আপনার একটি Request Pending আছে";
+  }
+
+  $("withdrawAmount").min=withdrawMinimum;
+
+ }catch(e){
+  console.error("Withdraw History Error:",e);
+  $("withdrawMinimumText").textContent=
+   "Minimum Withdraw Server যাচাই করবে";
+ }
 }
 function copyPaymentNumber(){copyNumber($("payNumber").textContent.trim())}
 function copyDepositNumber(){copyNumber($("depositPayNumber").textContent.trim())}
