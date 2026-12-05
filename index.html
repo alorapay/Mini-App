@@ -527,18 +527,49 @@ async function loadLeaderboard(){
  }catch(e){$("leaderList").innerHTML='<div class="empty">Leaderboard API Worker-এ যুক্ত করতে হবে।</div>'}
 }
 async function requestWithdraw(){
- const amount=Number($("withdrawAmount").value),account_number=$("withdrawNumber").value.trim();
- if(amount<300)return alert("Minimum Withdraw ৳300");
+ const amount=Number($("withdrawAmount").value);
+ const account_number=$("withdrawNumber").value.trim();
+
+ if(!Number.isFinite(amount)||!Number.isInteger(amount)||amount<=0){
+  return alert("সঠিক Withdraw Amount দিন।");
+ }
+
+ if(amount<withdrawMinimum){
+  return alert("আপনার Minimum Withdraw ৳"+withdrawMinimum);
+ }
+
+ if(withdrawPending){
+  return alert("আপনার একটি Withdraw Request Pending আছে। Admin Approval-এর জন্য অপেক্ষা করুন।");
+ }
+
  if(!account_number)return alert("Personal Number দিন");
- if(!/^(01)[3-9]\d{8}$/.test(account_number))return alert("সঠিক বাংলাদেশি Mobile Number দিন");
+
+ if(!/^(01)[3-9]\d{8}$/.test(account_number)){
+  return alert("সঠিক বাংলাদেশি Mobile Number দিন");
+ }
+
  if(!confirm(money(amount)+" Withdraw Request করবেন?"))return;
+
  try{
-  const r=await api("/api/withdraw","POST",{amount,method:withdrawMethod,account_number});
+  const r=await api("/api/withdraw","POST",{
+   amount,
+   method:withdrawMethod,
+   account_number
+  });
+
   alert(r.message||"Withdraw request submitted");
-  $("withdrawAmount").value="";$("withdrawNumber").value="";
+
+  $("withdrawAmount").value="";
+  $("withdrawNumber").value="";
+
   await loadMe();
+  await loadWithdrawRules();
+
  }catch(e){
-  if(e.message==="Insufficient Balance")return alert("Insufficient Balance");
+  if(e.message==="Insufficient Balance"){
+   return alert("Insufficient Balance");
+  }
+
   msg(e);
  }
 }
