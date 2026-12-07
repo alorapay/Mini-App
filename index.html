@@ -367,6 +367,33 @@ function chooseDeposit(method){
  $("dBkash").classList.toggle("selected",method==="bKash");
  $("dNagad").classList.toggle("selected",method==="Nagad");
  updateDepositNumber();
+let selectedPlan = 0;
+
+function choosePlan(level){
+ const plans = {
+  0: {name:"Normal", price:150},
+  1: {name:"VIP 1", price:500},
+  2: {name:"VIP 2", price:1000},
+  3: {name:"VIP 3", price:2000}
+ };
+
+ if(!plans[level])return;
+
+ selectedPlan = level;
+
+ $("registrationFee").textContent =
+  "Registration Fee: ৳" + plans[level].price;
+
+ [0,1,2,3].forEach(n=>{
+  const btn = $("plan"+(n===0?"Normal":"VIP"+n));
+  if(!btn)return;
+
+  btn.textContent = n===level
+   ? "✓ Selected Plan"
+   : "Select Plan";
+
+  btn.style.opacity = n===level ? "1" : ".75";
+ });
 }
 function updateDepositNumber(){
  if(!$("depositPayNumber"))return;
