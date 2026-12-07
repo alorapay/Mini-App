@@ -79,11 +79,40 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <input id="regPass" class="input" type="password" placeholder="Password">
 <div class="title">Select Your Account Plan</div>
 
-<div class="methods" style="flex-wrap:wrap">
-  <button type="button" class="method selected" id="planNormal" onclick="choosePlan(0)">Normal<br>৳150</button>
-  <button type="button" class="method" id="planVIP1" onclick="choosePlan(1)">VIP 1<br>৳500</button>
-  <button type="button" class="method" id="planVIP2" onclick="choosePlan(2)">VIP 2<br>৳1,000</button>
-  <button type="button" class="method" id="planVIP3" onclick="choosePlan(3)">VIP 3<br>৳2,000</button>
+<div class="vip-card">
+  <h3>Normal</h3>
+  <div class="vip-price">150 টাকা</div>
+  <p>প্রতি Task: 5 টাকা </p>
+  <p>প্রতিদিন Task: ৬টি</p>
+  <p><b>প্রতিদিন আয়: 30 টাকা </b></p>
+  <button type="button" class="btn full" id="planNormal" onclick="choosePlan(0)">Select Plan</button>
+</div>
+
+<div class="vip-card">
+  <h3>⭐ VIP 1</h3>
+  <div class="vip-price">500 টাকা</div>
+  <p>প্রতি Task: 10 টাকা </p>
+  <p>প্রতিদিন Task: ৬টি</p>
+  <p><b>প্রতিদিন আয়: 60 টাকা </b></p>
+  <button type="button" class="btn full" id="planVIP1" onclick="choosePlan(1)">Select Plan</button>
+</div>
+
+<div class="vip-card">
+  <h3>💎 VIP 2</h3>
+  <div class="vip-price">1,000 টাকা</div>
+  <p>প্রতি Task: 20 টাকা </p>
+  <p>প্রতিদিন Task: ৬টি</p>
+  <p><b>প্রতিদিন আয়: 120 টাকা</b></p>
+  <button type="button" class="btn full" id="planVIP2" onclick="choosePlan(2)">Select Plan</button>
+</div>
+
+<div class="vip-card">
+  <h3>👑 VIP 3</h3>
+  <div class="vip-price"> 2,000 টাকা</div>
+  <p>প্রতি Task: 45 টাকা </p>
+  <p>প্রতিদিন Task: ৬টি</p>
+  <p><b>প্রতিদিন আয়: 270 টাকা </b></p>
+  <button type="button" class="btn full" id="planVIP3" onclick="choosePlan(3)">Select Plan</button>
 </div>
 
 <div class="title" id="registrationFee">Registration Fee: ৳150</div>
