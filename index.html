@@ -77,7 +77,16 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <input id="regName" class="input" placeholder="Full Name">
 <input id="regMobile" class="input" type="tel" placeholder="Mobile Number">
 <input id="regPass" class="input" type="password" placeholder="Password">
-<div class="title">Registration Fee: ৳150</div>
+<div class="title">Select Your Account Plan</div>
+
+<div class="methods" style="flex-wrap:wrap">
+  <button type="button" class="method selected" id="planNormal" onclick="choosePlan(0)">Normal<br>৳150</button>
+  <button type="button" class="method" id="planVIP1" onclick="choosePlan(1)">VIP 1<br>৳500</button>
+  <button type="button" class="method" id="planVIP2" onclick="choosePlan(2)">VIP 2<br>৳1,000</button>
+  <button type="button" class="method" id="planVIP3" onclick="choosePlan(3)">VIP 3<br>৳2,000</button>
+</div>
+
+<div class="title" id="registrationFee">Registration Fee: ৳150</div>
 <div class="methods">
 <button class="method selected" id="bkashBtn" onclick="choosePay('bKash')">bKash</button>
 <button class="method" id="nagadBtn" onclick="choosePay('Nagad')">Nagad</button>
