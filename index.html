@@ -130,7 +130,9 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 </div>
 <input id="regTrx" class="input" placeholder="নির্বাচিত Plan-এর টাকা পাঠানোর Transaction ID">
 <input id="regRef" class="input" placeholder="Referral Code (Optional)">
-<div class="notice">প্রথমে ৳১৫০ Send Money করুন। Transaction ID জমা দিন। Admin যাচাই করে Account Active করবেন।</div>
+<div class="notice" id="registrationNotice">
+প্রথমে ৳১৫০ Send Money করুন। Transaction ID জমা দিন। Admin যাচাই করে Account Active করবেন।
+</div>
 <button class="btn full" onclick="register()">Submit Registration</button>
 </div>
 <button class="link" onclick="show('login')">Already have an account? Login</button>
