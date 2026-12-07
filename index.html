@@ -473,7 +473,23 @@ async function register(){
  if(!full_name||!mobile||!password||!transaction_id)return alert("সব তথ্য পূরণ করুন।");
  if(password.length<8)return alert("Password কমপক্ষে ৮ অক্ষরের দিন।");
  try{
-  const r=await api("/api/register","POST",{full_name,mobile,password,transaction_id,payment_method:paymentMethod,referral_code});
+  const planAmounts = {
+  0: 150,
+  1: 500,
+  2: 1000,
+  3: 2000
+};
+
+const r = await api("/api/register", "POST", {
+  full_name,
+  mobile,
+  password,
+  transaction_id,
+  payment_method: paymentMethod,
+  referral_code,
+  plan_level: selectedPlan,
+  amount: planAmounts[selectedPlan]
+});
   if(r.token){token=r.token;localStorage.setItem("alora_token",token)}
   alert(r.message||"Registration submitted. Admin approval pending.");
   if(token){await loadMe();show("home")}else show("login");
