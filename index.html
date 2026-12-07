@@ -382,9 +382,15 @@ function choosePlan(level){
  if(!plans[level])return;
 
  selectedPlan = level;
+ const price = plans[level].price;
 
  $("registrationFee").textContent =
-  "Registration Fee: ৳" + plans[level].price;
+  "Registration Fee: ৳" + price;
+
+ $("registrationNotice").textContent =
+  "প্রথমে ৳" + price +
+  " Send Money করুন। Transaction ID জমা দিন। Admin যাচাই করে " +
+  plans[level].name + " Account Active করবেন।";
 
  [0,1,2,3].forEach(n=>{
   const btn = $("plan"+(n===0?"Normal":"VIP"+n));
