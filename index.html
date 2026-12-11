@@ -747,7 +747,9 @@ async function loadHistory(){
   }).join("");
 
  }catch(e){
-  $("historyList").innerHTML='<div class="empty">Withdraw History Load করা যায়নি। আবার চেষ্টা করুন।</div>';
+  console.error("Withdraw History Error:",e);
+  $("historyList").innerHTML=
+    '<div class="empty">'+escapeHTML(e.message)+'</div>';
  }
 }
 async function logout(){
