@@ -702,15 +702,50 @@ async function loadVIP(){
  try{await loadMe()}catch(e){console.error(e)}
  updateVIPDisplay();
 }
-function historyTab(type,btn){
- historyType=type;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");loadHistory(type);
-}
-async function loadHistory(type){
- const paths={deposit:"/api/history/deposits",task:"/api/history/tasks",referral:"/api/history/referrals",withdraw:"/api/history/withdrawals"};
+async function loadHistory(){
  try{
-  const r=await api(paths[type]);const arr=r.history||r.items||[];
-  $("historyList").innerHTML=arr.map(x=>`<div class="item"><div class="row"><b>${escapeHTML(x.title||x.method||type)}</b><b>${money(x.amount||x.reward||0)}</b></div><p class="muted">${escapeHTML(x.status||"Recorded")} • ${escapeHTML(x.created_at||"")}</p></div>`).join("")||'<div class="empty">কোনো History নেই।</div>';
- }catch(e){$("historyList").innerHTML='<div class="empty">এই History API Worker-এ যুক্ত করতে হবে।</div>'}
+  const r=await api("/api/history/withdrawals");
+  const arr=r.history||r.items||[];
+
+  if(!arr.length){
+   $("historyList").innerHTML='<div class="empty">এখনো কোনো Withdraw History নেই।</div>';
+   return;
+  }
+
+  $("historyList").innerHTML=arr.map(x=>{
+   const status=String(x.status||"pending").toLowerCase();
+
+   let statusText="Pending";
+   let statusColor="#b07900";
+   let icon="⏳";
+
+   if(status==="approved"){
+    statusText="Withdraw Successful";
+    statusColor="#16803c";
+    icon="✅";
+   }else if(status==="rejected"){
+    statusText="Rejected • টাকা Balance-এ ফেরত";
+    statusColor="#d32f2f";
+    icon="❌";
+   }
+
+   return `
+    <div class="item" style="padding:15px 0">
+     <div class="row">
+      <b>💸 Withdraw Request</b>
+      <b style="color:var(--p);font-size:17px">${money(x.amount)}</b>
+     </div>
+     <p class="muted">Payment Method: ${escapeHTML(x.method||"--")}</p>
+     <p class="muted">Account Number: ${escapeHTML(x.account_number||"--")}</p>
+     <p class="muted">Date: ${escapeHTML(x.created_at||"--")}</p>
+     <p style="font-weight:900;color:${statusColor}">${icon} ${statusText}</p>
+    </div>
+   `;
+  }).join("");
+
+ }catch(e){
+  $("historyList").innerHTML='<div class="empty">Withdraw History Load করা যায়নি। আবার চেষ্টা করুন।</div>';
+ }
 }
 async function logout(){
  try{await api("/api/logout","POST")}catch(e){}
