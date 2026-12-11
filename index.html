@@ -716,6 +716,7 @@ async function logout(){
  token="";user=null;localStorage.removeItem("alora_token");show("welcome");
 }
 async function start(){
+ choosePlan(0);
  await loadConfig();
  if(token){
   try{await loadMe();show("home")}
