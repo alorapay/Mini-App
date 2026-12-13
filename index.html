@@ -600,6 +600,7 @@ async function loadMe(){
 async function loadHome(){
  try{
   await loadMe();
+  await loadSpecialOffer();
   const [t,r]=await Promise.allSettled([api("/api/tasks/today"),api("/api/referrals")]);
   if(t.status==="fulfilled"){
    tasks=t.value.tasks||[];
