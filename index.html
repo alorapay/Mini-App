@@ -609,6 +609,88 @@ async function loadHome(){
   if(r.status==="fulfilled")$("refCount").textContent=r.value.total_referrals||0;
  }catch(e){console.error(e)}
 }
+// LOAD SPECIAL OFFER
+async function loadSpecialOffer(){
+  const status = $("specialOfferStatus");
+  const progressText = $("specialOfferProgress");
+  const bar = $("specialOfferBar");
+  const message = $("specialOfferMessage");
+  const claimBtn = $("specialOfferClaim");
+
+  try {
+    const r = await api("/api/special-offer");
+
+    const progress = Number(r.progress || 0);
+    const required = Number(r.required || 5);
+    const percent = Math.min(100, (progress / required) * 100);
+
+    progressText.textContent = progress + "/" + required;
+    bar.style.width = percent + "%";
+
+    if (r.claimed) {
+      status.textContent = "✅ Claimed";
+      message.textContent = "আপনি ৳২০০ Bonus Claim করেছেন।";
+      claimBtn.textContent = "✅ Bonus Claimed";
+      claimBtn.disabled = true;
+      return;
+    }
+
+    if (!r.active) {
+      status.textContent = "🔒 Locked";
+      message.textContent = "Special Offer বর্তমানে বন্ধ অথবা সময় শেষ।";
+      claimBtn.textContent = "🔒 Claim Bonus";
+      claimBtn.disabled = true;
+      return;
+    }
+
+    status.textContent = "🟢 Active";
+
+    if (r.can_claim) {
+      message.textContent = "অভিনন্দন! আপনি ৳২০০ Bonus Claim করতে পারবেন।";
+      claimBtn.textContent = "🎁 Claim ৳200 Bonus";
+      claimBtn.disabled = false;
+    } else {
+      message.textContent =
+        "আর " + (required - progress) +
+        " জন Approved Referral প্রয়োজন।";
+      claimBtn.textContent = "🔒 Claim Bonus";
+      claimBtn.disabled = true;
+    }
+
+  } catch(e) {
+    console.error("Special Offer Error:", e);
+    status.textContent = "Unavailable";
+    message.textContent = "Offer Information Load করা যায়নি।";
+    claimBtn.disabled = true;
+  }
+}
+
+// CLAIM SPECIAL OFFER
+async function claimSpecialOffer(){
+  const btn = $("specialOfferClaim");
+
+  if (btn.disabled) return;
+
+  if (!confirm("আপনি কি ৳২০০ Special Offer Bonus Claim করতে চান?")) {
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Claiming...";
+
+  try {
+    const r = await api("/api/special-offer/claim", "POST", {});
+
+    alert("✅ অভিনন্দন! ৳২০০ Bonus আপনার Balance-এ যোগ হয়েছে।");
+
+    await loadMe();
+    await loadSpecialOffer();
+
+  } catch(e) {
+    alert("Claim Failed: " + e.message);
+    await loadSpecialOffer();
+  }
+}
 function taskHTML(t){
  const done=!!t.completed;
  return `<div class="task"><div class="task-icon">🎯</div><div class="task-info"><b>${escapeHTML(t.title||"Daily Task")}</b><small>Reward ৳${Number(t.reward||5)}</small></div><button class="btn ${done?"light":""}" ${done?"disabled":""} onclick="openTask('${escapeAttr(t.id)}')">${done?"Completed":"Start"}</button></div>`;
