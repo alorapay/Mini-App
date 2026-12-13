@@ -167,6 +167,41 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <p class="muted" id="homeVipLevel">Your current level: Normal</p>
 <button class="btn full" onclick="show('vip')">Explore VIP Plans</button>
 </div>
+<!-- SPECIAL OFFER CARD -->
+<div class="card" id="specialOfferCard">
+  <div class="row">
+    <b>🎁 Special Offer</b>
+    <span class="badge" id="specialOfferStatus">🔒 Locked</span>
+  </div>
+
+  <div style="text-align:center;padding:15px 0">
+    <div style="font-size:32px;font-weight:900;color:var(--p)">
+      ৳২০০
+    </div>
+    <p class="muted">৫ জন Approved Referral পূরণ করুন</p>
+  </div>
+
+  <div class="row">
+    <b>Referral Progress</b>
+    <b id="specialOfferProgress">0/5</b>
+  </div>
+
+  <div style="height:11px;background:#eee7f7;border-radius:20px;overflow:hidden;margin:10px 0">
+    <div id="specialOfferBar"
+      style="height:100%;width:0%;background:linear-gradient(90deg,var(--p),var(--pink));border-radius:20px;transition:width .3s">
+    </div>
+  </div>
+
+  <p class="muted" id="specialOfferMessage">
+    Admin Offer চালু করলে এখানে Progress দেখতে পাবেন।
+  </p>
+
+  <button class="btn full" id="specialOfferClaim"
+    onclick="claimSpecialOffer()" disabled>
+    🔒 Claim Bonus
+  </button>
+</div>
+<!-- END SPECIAL OFFER CARD -->
 <div class="card"><div class="row"><b>Daily Tasks</b><button class="link" onclick="show('tasks')">See All</button></div><div id="homeTasks"></div></div>
 <div class="card"><b>Refer & Earn</b><p class="muted">বন্ধুকে Refer করুন। তার Registration Admin Approve হলে Plan অনুযায়ী Referral Bonus পাবেন: Normal ৳30, VIP 1 ৳50, VIP 2 ৳150, VIP 3 ৳400।</p> <button class="btn full" onclick="show('refer')">Refer Friends</button></div>
 </section>
