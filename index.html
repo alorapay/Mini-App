@@ -659,11 +659,11 @@ async function loadSpecialOffer(){
     }
 
   } catch(e) {
-    console.error("Special Offer Error:", e);
-    status.textContent = "Unavailable";
-    message.textContent = "Offer Information Load করা যায়নি।";
-    claimBtn.disabled = true;
-  }
+  console.error("Special Offer Error:", e);
+  status.textContent = "Unavailable";
+  message.textContent = "Error: " + e.message;
+  claimBtn.disabled = true;
+ }
 }
 
 // CLAIM SPECIAL OFFER
