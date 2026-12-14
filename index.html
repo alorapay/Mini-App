@@ -129,49 +129,212 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
   min-height:50px;
 }
 
-/* WEEKLY CHAMPION DESIGN */
-.champion-card{
-  background:#fff;
-  border:1px solid #eadfff;
-  border-radius:20px;
-  padding:20px;
-  margin:12px 0;
-  box-shadow:0 6px 20px #3b14a70c;
+
+/* PREMIUM WEEKLY CHAMPION */
+#champion{
+  padding:18px 15px 25px;
+  background:
+    radial-gradient(circle at 50% 0%,#e5d5ff 0%,transparent 42%),
+    linear-gradient(180deg,#f5efff,#eee7fa);
 }
-.champion-total{
-  font-size:42px;
+
+.champion-heading{
+  font-size:25px;
   font-weight:900;
-  color:#D99B00;
-  margin:8px 0 18px;
+  margin:8px 0 20px;
+  color:#28164A;
+  letter-spacing:-.5px;
 }
+
+.champion-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#24105f,#42118d 58%,#701c91);
+  border:1px solid #b58bff;
+  border-radius:25px;
+  padding:22px 16px;
+  margin:12px 0;
+  box-shadow:0 14px 35px #35107830;
+  color:white;
+}
+
+.champion-card:before{
+  content:"";
+  position:absolute;
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  background:#ffffff0b;
+  top:-95px;
+  right:-75px;
+}
+
+.champion-card:after{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background:#ffc1070b;
+  bottom:-85px;
+  left:-65px;
+}
+
+.champion-inner{
+  position:relative;
+  z-index:1;
+}
+
+.champion-top{
+  text-align:center;
+  padding:12px 5px 23px;
+}
+
+.champion-crown{
+  font-size:48px;
+  filter:drop-shadow(0 5px 8px #ffc10755);
+}
+
+.champion-total{
+  font-size:43px;
+  font-weight:1000;
+  color:#FFD76A;
+  margin:8px 0;
+  text-shadow:0 3px 15px #ffc10735;
+}
+
+.champion-subtitle{
+  color:#e6d9ff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.champion-title{
+  text-align:center;
+  font-size:21px;
+  font-weight:900;
+  margin:5px 0 22px;
+  color:white;
+}
+
 .champion-prize{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:20px 0;
-  border-top:1px solid #eee7f7;
+  gap:12px;
+  padding:15px 12px;
+  margin:12px 0;
+  border:1px solid #ffffff25;
+  border-radius:17px;
+  background:linear-gradient(110deg,#ffffff16,#ffffff08);
+  box-shadow:inset 0 1px 0 #ffffff12;
 }
+
+.champion-medal{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  background:#ffffff16;
+}
+
+.champion-prize-info{
+  flex:1;
+}
+
 .champion-place{
-  font-size:20px;
+  font-size:15px;
   font-weight:900;
+  color:#fff;
 }
+
+.champion-label{
+  font-size:11px;
+  color:#d5c3f7;
+  margin-top:4px;
+}
+
 .champion-amount{
-  font-size:29px;
-  font-weight:900;
+  font-size:23px;
+  font-weight:1000;
   white-space:nowrap;
 }
-.champion-gold{color:#D99B00}
-.champion-silver{color:#7B8794}
-.champion-bronze{color:#B86B32}
-.champion-lock{
+
+.champion-gold{color:#FFD76A}
+.champion-silver{color:#DDE5F0}
+.champion-bronze{color:#F5B17D}
+
+.champion-divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,#ffffff35,transparent);
+  margin:22px 0;
+}
+
+.champion-info{
+  border:1px solid #ffffff25;
+  background:#ffffff12;
+  border-radius:16px;
+  padding:15px;
+  text-align:center;
+}
+
+.champion-status{
   display:inline-block;
+  background:linear-gradient(100deg,#FFD76A,#ffad35);
+  color:#462700;
+  font-size:12px;
+  font-weight:1000;
   padding:9px 16px;
   border-radius:30px;
-  background:#fff0e8;
-  color:#E45D28;
-  font-weight:900;
-  margin:12px 0;
+  box-shadow:0 5px 14px #ffc10725;
+}
+
+.champion-info p{
+  color:#e9ddff;
+  font-size:12px;
+  line-height:1.8;
+  margin:12px 0 0;
+}
+
+.champion-ranking{
+  background:white;
+  border:1px solid #e7d9ff;
+  border-radius:21px;
+  padding:17px;
+  margin-top:18px;
+  box-shadow:0 8px 24px #35107810;
+}
+
+.champion-ranking h3{
+  font-size:18px;
+  margin:0 0 7px;
+  color:#32116d;
+}
+
+.champion-ranking p{
+  font-size:12px;
+  color:#887b9e;
+  line-height:1.6;
+}
+
+.champion-ranking-empty{
+  background:#f6f1ff;
+  border:1px dashed #c9b3ed;
+  border-radius:14px;
+  padding:18px 10px;
+  text-align:center;
+  color:#75618f;
+  font-size:13px;
+  line-height:1.7;
+}
+
+@media(max-width:360px){
+  .champion-total{font-size:36px}
+  .champion-amount{font-size:20px}
+  .champion-place{font-size:13px}
 }
 
 </style>
@@ -404,45 +567,81 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <div class="card" id="leaderList"><div class="empty">Leaderboard loading...</div></div>
 </section>
 
+
 <section id="champion" class="screen">
-  <h2>👑 Weekly Champion</h2>
+
+  <h2 class="champion-heading">👑 Weekly Champion</h2>
 
   <div class="champion-card">
+    <div class="champion-inner">
 
-    <div class="champion-total">৳৩,৫০০</div>
-    <h2>Weekly Champion Prize Pool</h2>
+      <div class="champion-top">
+        <div class="champion-crown">👑</div>
+        <div class="champion-subtitle">WEEKLY CHAMPION REWARD</div>
+        <div class="champion-total">৳৩,৫০০</div>
+        <div class="champion-subtitle">TOTAL PRIZE POOL</div>
+      </div>
 
-    <div class="champion-prize">
-      <div class="champion-place">🥇 ১ম স্থান</div>
-      <div class="champion-amount champion-gold">৳২,০০০</div>
-    </div>
+      <h3 class="champion-title">🏆 Champion Rewards</h3>
 
-    <div class="champion-prize">
-      <div class="champion-place">🥈 ২য় স্থান</div>
-      <div class="champion-amount champion-silver">৳১,০০০</div>
-    </div>
+      <div class="champion-prize">
+        <div class="champion-medal">🥇</div>
+        <div class="champion-prize-info">
+          <div class="champion-place">১ম স্থান</div>
+          <div class="champion-label">FIRST PLACE WINNER</div>
+        </div>
+        <div class="champion-amount champion-gold">৳২,০০০</div>
+      </div>
 
-    <div class="champion-prize">
-      <div class="champion-place">🥉 ৩য় স্থান</div>
-      <div class="champion-amount champion-bronze">৳৫০০</div>
-    </div>
+      <div class="champion-prize">
+        <div class="champion-medal">🥈</div>
+        <div class="champion-prize-info">
+          <div class="champion-place">২য় স্থান</div>
+          <div class="champion-label">SECOND PLACE WINNER</div>
+        </div>
+        <div class="champion-amount champion-silver">৳১,০০০</div>
+      </div>
 
-    <div style="border-top:1px solid #eee7f7;margin-top:15px;padding-top:18px">
+      <div class="champion-prize">
+        <div class="champion-medal">🥉</div>
+        <div class="champion-prize-info">
+          <div class="champion-place">৩য় স্থান</div>
+          <div class="champion-label">THIRD PLACE WINNER</div>
+        </div>
+        <div class="champion-amount champion-bronze">৳৫০০</div>
+      </div>
 
-      <span class="champion-lock">🔒 শুরু হওয়ার আগে LOCKED</span>
+      <div class="champion-divider"></div>
 
-      <p style="font-weight:800;line-height:1.8">
-        প্রতি সপ্তাহে সোমবার ১২:০০ AM থেকে রবিবার
-        ১১:৫৯ PM (বাংলাদেশ সময়)।
-      </p>
-
-      <p class="muted">
-        Contest শুরু হলে এখানে Weekly Ranking দেখা যাবে।
-        বেশি Approved Referral করে Champion হওয়ার সুযোগ নিন!
-      </p>
+      <div class="champion-info">
+        <span class="champion-status">🏁 WEEKLY CONTEST</span>
+        <p>
+          প্রতি সপ্তাহে সোমবার রাত ১২:০০ AM থেকে
+          রবিবার রাত ১১:৫৯ PM পর্যন্ত।
+          <br>
+          শুধুমাত্র নতুন Approved Referral গণনা হবে।
+          <br>
+          সমান Referral হলে যিনি আগে Approval পেয়েছেন,
+          তিনি এগিয়ে থাকবেন।
+        </p>
+      </div>
 
     </div>
   </div>
+
+  <div class="champion-ranking">
+    <h3>📊 Weekly Live Ranking</h3>
+    <p>এই সপ্তাহের Top Champion Contest Ranking</p>
+
+    <div class="champion-ranking-empty" id="championRanking">
+      👑 Weekly Ranking সংযুক্ত হচ্ছে।
+      <br>
+      শীঘ্রই এখানে Top 10 Champion দেখা যাবে।
+    </div>
+  </div>
+
+</section>
+
 </section>
 
 <section id="withdraw" class="screen">
