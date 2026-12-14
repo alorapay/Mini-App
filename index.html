@@ -403,6 +403,48 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <h2>🏆 Top 10 Leaderboard</h2><div class="notice">অ্যাকাউন্ট খোলার পর থেকে মোট যাচাইকৃত Earnings অনুযায়ী Ranking।</div>
 <div class="card" id="leaderList"><div class="empty">Leaderboard loading...</div></div>
 </section>
+
+<section id="champion" class="screen">
+  <h2>👑 Weekly Champion</h2>
+
+  <div class="champion-card">
+
+    <div class="champion-total">৳৩,৫০০</div>
+    <h2>Weekly Champion Prize Pool</h2>
+
+    <div class="champion-prize">
+      <div class="champion-place">🥇 ১ম স্থান</div>
+      <div class="champion-amount champion-gold">৳২,০০০</div>
+    </div>
+
+    <div class="champion-prize">
+      <div class="champion-place">🥈 ২য় স্থান</div>
+      <div class="champion-amount champion-silver">৳১,০০০</div>
+    </div>
+
+    <div class="champion-prize">
+      <div class="champion-place">🥉 ৩য় স্থান</div>
+      <div class="champion-amount champion-bronze">৳৫০০</div>
+    </div>
+
+    <div style="border-top:1px solid #eee7f7;margin-top:15px;padding-top:18px">
+
+      <span class="champion-lock">🔒 শুরু হওয়ার আগে LOCKED</span>
+
+      <p style="font-weight:800;line-height:1.8">
+        প্রতি সপ্তাহে সোমবার ১২:০০ AM থেকে রবিবার
+        ১১:৫৯ PM (বাংলাদেশ সময়)।
+      </p>
+
+      <p class="muted">
+        Contest শুরু হলে এখানে Weekly Ranking দেখা যাবে।
+        বেশি Approved Referral করে Champion হওয়ার সুযোগ নিন!
+      </p>
+
+    </div>
+  </div>
+</section>
+
 <section id="withdraw" class="screen">
 <h2>Withdraw</h2>
 <div class="hero">
@@ -460,7 +502,7 @@ Admin যাচাই করে Request Approve/Reject করবেন।
 <button onclick="navigate('refer',this)"><span>♧</span>Refer</button>
 <button onclick="navigate('vip',this)"><span>💎</span>VIP</button>
 <button onclick="navigate('leaderboard',this)"><span>🏆</span>Top 10</button>
-<button onclick="showWeeklyComingSoon()">
+<button onclick="navigate('champion',this)">
   <span>👑</span>Champion
 </button>
 <button onclick="navigate('profile',this)"><span>♙</span>Profile</button>
@@ -487,7 +529,7 @@ function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  $(id).classList.add("active");
  $("bottomNav").style.display=["welcome","login","register"].includes(id)?"none":"flex";
- if(["home","tasks","refer","leaderboard","withdraw","history","profile","deposit","vip","taskDetail"].includes(id)&&!token){show("login");return}
+ if(["home","tasks","refer","leaderboard","champion","withdraw","history","profile","deposit","vip","taskDetail"].includes(id)&&!token){show("login");return}
  if(id==="home")loadHome();
  if(id==="tasks")loadTasks();
  if(id==="refer")loadReferral();
