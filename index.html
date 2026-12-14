@@ -528,7 +528,7 @@ async function api(path,method="GET",data=null){
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  $(id).classList.add("active");
- $("bottomNav").style.display=["welcome","login","register"].includes(id)?"none":"flex";
+ $("bottomNav").style.display=["welcome","login","register"].includes(id)?"none":"grid";
  if(["home","tasks","refer","leaderboard","champion","withdraw","history","profile","deposit","vip","taskDetail"].includes(id)&&!token){show("login");return}
  if(id==="home")loadHome();
  if(id==="tasks")loadTasks();
