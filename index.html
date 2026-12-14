@@ -639,7 +639,27 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
       শীঘ্রই এখানে Top 10 Champion দেখা যাবে।
     </div>
   </div>
+<div class="champion-ranking" id="championClaimArea" style="display:none">
+  <h3>🎁 আপনার Champion Prize</h3>
 
+  <div id="championClaimStatus" class="notice"></div>
+
+  <div id="championClaimForm" style="display:none">
+    <div class="methods">
+      <button type="button" class="method selected" id="wcBkash"
+        onclick="chooseChampionPay('bKash')">bKash</button>
+
+      <button type="button" class="method" id="wcNagad"
+        onclick="chooseChampionPay('Nagad')">Nagad</button>
+    </div>
+
+    <input id="wcNumber" class="input" type="tel"
+      placeholder="আপনার bKash/Nagad নম্বর">
+
+    <button class="btn full" id="wcClaimBtn"
+      onclick="claimWeeklyPrize()">Claim Prize</button>
+  </div>
+</div>
 </section>
 
 </section>
@@ -723,6 +743,98 @@ async function api(path,method="GET",data=null){
  let result={};try{result=await res.json()}catch(e){}
  if(!res.ok||result.ok===false)throw new Error(result.message||result.error||"Request failed");
  return result;
+}
+let championPayout = null;
+let championPayMethod = "bKash";
+
+async function loadWeeklyChampion(){
+  const box = $("championRanking");
+  const claimArea = $("championClaimArea");
+
+  if(!box || !claimArea) return;
+
+  box.textContent = "Loading...";
+  claimArea.style.display = "none";
+
+  try {
+    const r = await api("/api/weekly-champion");
+    const list = r.leaderboard || [];
+
+    box.innerHTML = list.length
+      ? list.map(x => `
+        <div class="rank">
+          <div class="rank-no">${Number(x.place) || "-"}</div>
+          <div class="rank-name">
+            ${escapeHTML(x.full_name || "User")}
+            <small style="display:block;color:#887b9e">
+              ${Number(x.approved_referrals || 0)} Approved Referrals
+            </small>
+          </div>
+          <div class="rank-money">
+            ${Number(x.place)===1?"৳2,000":Number(x.place)===2?"৳1,000":Number(x.place)===3?"৳500":"—"}
+          </div>
+        </div>
+      `).join("")
+      : "এই সপ্তাহে এখনো কোনো Approved Referral নেই।";
+
+    championPayout = r.my_payout || null;
+
+    if(championPayout){
+      claimArea.style.display = "block";
+
+      if(championPayout.status === "paid"){
+        $("championClaimStatus").textContent = "✅ আপনার Prize Paid হয়েছে।";
+        $("championClaimForm").style.display = "none";
+      } else if(championPayout.claimed_at){
+        $("championClaimStatus").textContent = "⏳ Prize Claim হয়েছে। Admin Payment পাঠানোর অপেক্ষায় আছে।";
+        $("championClaimForm").style.display = "none";
+      } else {
+        $("championClaimStatus").textContent =
+          `অভিনন্দন! আপনার ${championPayout.place} নম্বর Prize ৳${championPayout.prize_amount} Claim করুন।`;
+        $("championClaimForm").style.display = "block";
+      }
+    }
+
+  } catch(e) {
+    box.textContent = "Weekly Champion Error: " + e.message;
+  }
+}
+
+function chooseChampionPay(method){
+  championPayMethod = method;
+  $("wcBkash").classList.toggle("selected", method === "bKash");
+  $("wcNagad").classList.toggle("selected", method === "Nagad");
+}
+
+async function claimWeeklyPrize(){
+  if(!championPayout?.id) return alert("Prize পাওয়া যায়নি");
+
+  const number = $("wcNumber").value.trim();
+
+  if(!/^01[3-9]\d{8}$/.test(number)){
+    return alert("সঠিক বাংলাদেশি মোবাইল নম্বর দিন");
+  }
+
+  const btn = $("wcClaimBtn");
+  btn.disabled = true;
+  btn.textContent = "Claiming...";
+
+  try {
+    const r = await api("/api/weekly-champion/claim", "POST", {
+      payout_id: championPayout.id,
+      payment_method: championPayMethod,
+      payment_number: number
+    });
+
+    alert(r.message || "Prize claimed successfully");
+    await loadWeeklyChampion();
+
+  } catch(e) {
+    alert("Claim Failed: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Claim Prize";
+  }
 }
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
