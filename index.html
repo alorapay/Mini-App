@@ -45,7 +45,9 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 .tab.active{background:var(--p);color:white}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:70px;background:white;border-top:1px solid #eadfff;display:flex;justify-content:space-around;align-items:center;z-index:10}
 .bottom button{border:0;background:none;color:#887b9e;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.bottom button.active{color:var(--p)}.bottom span{font-size:20px}
+.bottom button.active{color:var(--p)}
+.bottom button{font-size:9px}
+.bottom span{font-size:18px}
 .item{padding:12px 0;border-bottom:1px solid #eee7f7;font-size:13px}
 .item:last-child{border:0}.status{font-weight:900;color:#b07900}.empty{text-align:center;color:var(--muted);padding:22px}
 .hidden{display:none!important}
@@ -343,6 +345,7 @@ Admin যাচাই করে Request Approve/Reject করবেন।
 <button onclick="navigate('refer',this)"><span>♧</span>Refer</button>
 <button onclick="navigate('vip',this)"><span>💎</span>VIP</button>
 <button onclick="navigate('leaderboard',this)"><span>🏆</span>Top 10</button>
+<button onclick="showWeeklyComingSoon()"><span>🏆</span>Champion</button>
 <button onclick="navigate('profile',this)"><span>♙</span>Profile</button>
 </nav>
 </div>
