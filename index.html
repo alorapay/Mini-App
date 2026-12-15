@@ -675,10 +675,11 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 <input id="withdrawAmount" class="input" type="number" min="1" placeholder="Withdraw Amount">
 <div class="methods"><button class="method selected" id="wBkash" onclick="chooseWithdraw('bKash')">bKash Personal</button><button class="method" id="wNagad" onclick="chooseWithdraw('Nagad')">Nagad Personal</button></div>
 <input id="withdrawNumber" class="input" type="tel" placeholder="Your Personal Number">
-<div class="notice">
-Withdraw করতে হলে কমপক্ষে ২ জন Approved Referral থাকতে হবে।
-শুধু যাদের Registration Admin Approve করেছেন, তারাই Referral হিসেবে গণনা হবেন।
-Pending বা Rejected Referral গণনা হবে না।
+
+<div class="notice" id="withdrawReferralNotice">
+Withdraw-এর Referral Requirement আপনার VIP Plan এবং Withdraw-এর সংখ্যার ওপর নির্ভর করবে।
+<br><br>
+শুধু Approved Referral গণনা হবে। Pending বা Rejected Referral গণনা হবে না।
 <br><br>
 শুধুমাত্র নিজের bKash Personal অথবা Nagad Personal Number দিন।
 Admin যাচাই করে Request Approve/Reject করবেন।
@@ -959,6 +960,31 @@ async function copyNumber(number){
   const approved=history.filter(x=>
    String(x.status||"").toLowerCase()==="approved"
   ).length;
+  const notice = $("withdrawReferralNotice");
+
+if (notice) {
+ let referralText = "";
+
+ if (level === 0) {
+  referralText = "Normal: প্রতিবার Withdraw করতে কমপক্ষে ২ জন Approved Referral লাগবে।";
+
+ } else if (approved === 0 && level === 1) {
+  referralText = "VIP1 প্রথম Withdraw: ১ জন Approved VIP1 এবং ১ জন Approved Normal Referral লাগবে।";
+
+ } else if (approved === 0 && level === 2) {
+  referralText = "VIP2 প্রথম Withdraw: ১ জন Approved VIP2 এবং ১ জন Approved VIP1 Referral লাগবে।";
+
+ } else if (approved === 0 && level >= 3) {
+  referralText = "VIP3 প্রথম Withdraw: ১ জন Approved VIP3 Referral লাগবে।";
+
+ } else {
+  referralText = "আপনার পরবর্তী Withdraw-এর জন্য কোনো Referral Requirement নেই।";
+ }
+
+ notice.innerHTML = referralText +
+  "<br><br>শুধু Admin Approved Referral গণনা হবে। Pending বা Rejected Referral গণনা হবে না।" +
+  "<br><br>শুধুমাত্র নিজের bKash Personal অথবা Nagad Personal Number দিন। Admin যাচাই করে Request Approve/Reject করবেন।";
+}
 
   withdrawPending=history.some(x=>
    String(x.status||"").toLowerCase()==="pending"
