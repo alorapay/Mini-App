@@ -1050,12 +1050,13 @@ async function register(){
  if(!full_name||!mobile||!password||!transaction_id)return alert("সব তথ্য পূরণ করুন।");
  if(password.length<8)return alert("Password কমপক্ষে ৮ অক্ষরের দিন।");
  try{
-  const plans={
-  1:500,
-  2:1000,
-  3:2000,
-  4:5000,
-  5:10000
+  const planAmounts = {
+  0: 200,
+  1: 500,
+  2: 1000,
+  3: 2000,
+  4: 5000,
+  5: 10000
 };
 
 const r = await api("/api/register", "POST", {
