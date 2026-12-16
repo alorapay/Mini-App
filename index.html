@@ -918,7 +918,7 @@ function choosePlan(level){
   " Send Money করুন। Transaction ID জমা দিন। Admin যাচাই করে " +
   plans[level].name + " Account Active করবেন।";
 
- [0,1,2,3].forEach(n=>{
+ [0,1,2,3,4,5].forEach(n=>{
   const btn = $("plan"+(n===0?"Normal":"VIP"+n));
   if(!btn)return;
 
