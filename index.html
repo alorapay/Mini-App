@@ -900,8 +900,10 @@ function choosePlan(level){
   0: {name:"Normal", price:200},
   1: {name:"VIP 1", price:500},
   2: {name:"VIP 2", price:1000},
-  3: {name:"VIP 3", price:2000}
- };
+  3: {name:"VIP 3", price:2000},
+  4: {name:"VIP 4", price:5000},
+  5: {name:"VIP 5", price:10000}
+};
 
  if(!plans[level])return;
 
@@ -950,7 +952,9 @@ async function copyNumber(number){
   0:[300,700,1200],
   1:[800,1200,1800],
   2:[1200,1800,2500],
-  3:[2800,4500,6000]
+  3:[2800,4500,6000],
+  4:[6000,8000,10000],
+  5:[12000,20000,30000]
 };
 
  try{
@@ -974,8 +978,14 @@ if (notice) {
  } else if (approved === 0 && level === 2) {
   referralText = "VIP2 প্রথম Withdraw: ১ জন Approved VIP2 এবং ১ জন Approved VIP1 Referral লাগবে।";
 
- } else if (approved === 0 && level >= 3) {
+ } else if (approved === 0 && level === 3) {
   referralText = "VIP3 প্রথম Withdraw: ১ জন Approved VIP3 Referral লাগবে।";
+
+} else if (approved === 0 && level === 4) {
+  referralText = "VIP4 প্রথম Withdraw: ১ জন Approved VIP4 এবং ১ জন Approved VIP3 Referral লাগবে।";
+
+} else if (approved === 0 && level === 5) {
+  referralText = "VIP5 প্রথম Withdraw: ১ জন Approved VIP5 এবং ১ জন Approved VIP4 Referral লাগবে।";
 
  } else {
   referralText = "আপনার পরবর্তী Withdraw-এর জন্য কোনো Referral Requirement নেই।";
@@ -1022,11 +1032,12 @@ async function register(){
  if(!full_name||!mobile||!password||!transaction_id)return alert("সব তথ্য পূরণ করুন।");
  if(password.length<8)return alert("Password কমপক্ষে ৮ অক্ষরের দিন।");
  try{
-  const planAmounts = {
-  0: 200,
-  1: 500,
-  2: 1000,
-  3: 2000
+  const plans={
+  1:500,
+  2:1000,
+  3:2000,
+  4:5000,
+  5:10000
 };
 
 const r = await api("/api/register", "POST", {
@@ -1063,7 +1074,7 @@ function updateVIPDisplay(){
  if($("profileVip"))$("profileVip").textContent=name;
  if($("homeVipLevel"))$("homeVipLevel").textContent="Your current level: "+name;
  if($("vipCurrent"))$("vipCurrent").textContent="Current Level: "+name;
- [1,2,3].forEach(n=>{
+ [1,2,3,4,5].forEach(n=>{
   const b=$("vipBuy"+n);
   if(!b)return;
   if(level>=n){
@@ -1199,10 +1210,12 @@ function taskHTML(t){
   0:5,
   1:10,
   2:17,
-  3:35
- };
+  3:35,
+  4:67,
+  5:175
+};
 
- const reward=rewards[Math.min(Math.max(currentVIP(),0),3)];
+const reward = rewards[currentVIP()] ?? 5;
 
  return `<div class="task">
   <div class="task-icon">🎯</div>
