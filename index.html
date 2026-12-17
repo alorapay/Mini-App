@@ -899,7 +899,7 @@ function show(id){
 
 if(id==="deposit")loadMe().catch(e=>console.error(e));
  if(id==="deposit")updateDepositNumber();
- if(id==="vip")loadVIP();
+ if(id==="notifications")loadNotifications();
 }
 function navigate(id,btn){document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");show(id)}
 function toggleMenu(){if(!token){show("login");return}show("profile")}
