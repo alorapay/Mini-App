@@ -745,7 +745,20 @@ Admin যাচাই করে Request Approve/Reject করবেন।
 <button class="btn light full" onclick="logout()">Logout</button>
 </div>
 </section>
+<section id="notifications" class="screen">
+  <div class="row">
+    <h2>🔔 Notifications</h2>
+    <button class="link" onclick="loadNotifications()">Refresh</button>
+  </div>
 
+  <div class="notice">
+    আপনার Account-এর সব Notification এখানে দেখতে পারবেন।
+  </div>
+
+  <div class="card" id="notificationList">
+    <div class="empty">Notifications loading...</div>
+  </div>
+</section>
 <nav class="bottom" id="bottomNav">
 <button class="active" onclick="navigate('home',this)"><span>⌂</span>Home</button>
 <button onclick="navigate('tasks',this)"><span>▣</span>Tasks</button>
