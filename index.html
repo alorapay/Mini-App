@@ -941,6 +941,12 @@ async function loadNotificationCount(){
   try{
     const res = await api("/api/notifications");
     const items = res.notifications || [];
+    try {
+  await api("/api/notifications/read", "POST", {});
+  updateNotificationBadge(0);
+} catch (readError) {
+  console.error("MARK NOTIFICATIONS READ ERROR:", readError);
+}
     const count = items.filter(item => !item.is_read).length;
     updateNotificationBadge(count);
   }catch(error){
