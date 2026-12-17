@@ -904,6 +904,50 @@ if(id==="deposit")loadMe().catch(e=>console.error(e));
 function navigate(id,btn){document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");show(id)}
 function toggleMenu(){if(!token){show("login");return}show("profile")}
 function notify(){show("notifications")}
+  
+async function loadNotifications(){
+  const box = $("notificationList");
+  box.innerHTML = '<div class="empty">Loading...</div>';
+
+  try {
+    const res = await api("/api/notifications");
+
+    if (!res.ok) {
+      throw new Error(res.error || "Notification load failed");
+    }
+
+    const items = res.notifications || [];
+    box.innerHTML = "";
+
+    if (!items.length) {
+      box.innerHTML = '<div class="empty">এখনো কোনো Notification নেই।</div>';
+      return;
+    }
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "notice";
+
+      const title = document.createElement("strong");
+      title.textContent = item.title || "Notification";
+
+      const message = document.createElement("p");
+      message.textContent = item.message || "";
+
+      const date = document.createElement("small");
+      date.textContent = item.created_at
+        ? new Date(item.created_at).toLocaleString("bn-BD")
+        : "";
+
+      card.append(title, message, date);
+      box.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("NOTIFICATION ERROR:", error);
+    box.innerHTML = '<div class="empty">Notification load করা যায়নি।</div>';
+  }
+}
 function money(v){return "৳"+Number(v||0).toFixed(2)}
 function msg(e){alert(e.message||"সমস্যা হয়েছে। আবার চেষ্টা করুন।")}
 
