@@ -903,7 +903,7 @@ if(id==="deposit")loadMe().catch(e=>console.error(e));
 }
 function navigate(id,btn){document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");show(id)}
 function toggleMenu(){if(!token){show("login");return}show("profile")}
-function notify(){alert("আপনার Notification এখানে দেখানো হবে।")}
+function notify(){show("notifications")}
 function money(v){return "৳"+Number(v||0).toFixed(2)}
 function msg(e){alert(e.message||"সমস্যা হয়েছে। আবার চেষ্টা করুন।")}
 
