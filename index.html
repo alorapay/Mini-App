@@ -926,7 +926,31 @@ if(id==="deposit")loadMe().catch(e=>console.error(e));
 }
 function navigate(id,btn){document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");show(id)}
 function toggleMenu(){if(!token){show("login");return}show("profile")}
-function notify(){show("notifications")}
+let unreadNotificationCount = 0;
+
+function updateNotificationBadge(count){
+  const badge = $("notifBadge");
+  if(!badge) return;
+
+  unreadNotificationCount = count;
+  badge.textContent = count > 99 ? "99+" : count;
+  badge.style.display = count > 0 ? "flex" : "none";
+}
+
+async function loadNotificationCount(){
+  try{
+    const res = await api("/api/notifications");
+    const items = res.notifications || [];
+    const count = items.filter(item => !item.is_read).length;
+    updateNotificationBadge(count);
+  }catch(error){
+    console.error("NOTIFICATION COUNT ERROR:", error);
+  }
+}
+
+function notify(){
+  show("notifications");
+}
   
 async function loadNotifications(){
   const box = $("notificationList");
