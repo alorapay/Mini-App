@@ -341,7 +341,14 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
 </head>
 <body>
 <div class="app">
-<header><button class="iconbtn" onclick="toggleMenu()">☰</button><strong>Alora Pay</strong><button class="iconbtn" onclick="notify()">♧</button></header>
+<header>
+  <button class="iconbtn" onclick="toggleMenu()">☰</button>
+  <strong>Alora Pay</strong>
+  <button class="iconbtn" onclick="notify()" style="position:relative">
+    ♧
+    <span id="notifBadge" style="display:none"></span>
+  </button>
+</header>
 
 <section id="welcome" class="screen active auth">
 <div class="logo"><i>৳</i><h1>Alora Pay</h1><p>Earn • Refer • Withdraw</p><p>Task Complete • Earn Money</p></div>
