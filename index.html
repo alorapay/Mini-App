@@ -1968,7 +1968,9 @@ async function userSupportSend(){
   }
 }
 
-$("userSupportSendBtn").onclick=userSupportSend;
+if($("userSupportSendBtn")){
+  $("userSupportSendBtn").onclick=userSupportSend;
+}
 
 // ===============================
 // LIVE SUPPORT ADMIN LOGIN
@@ -2040,8 +2042,12 @@ async function supportAgentLogin(){
     alert(error.message);
   }
 }
-$("supportOwnerLoginBtn").onclick=supportOwnerLogin;
-$("supportAgentLoginBtn").onclick=supportAgentLogin;
+if($("supportOwnerLoginBtn")){
+  $("supportOwnerLoginBtn").onclick=supportOwnerLogin;
+}
+  if($("supportAgentLoginBtn")){
+  $("supportAgentLoginBtn").onclick=supportAgentLogin;
+}
 // LIVE SUPPORT DASHBOARD START
 
 async function supportAdminStart(){
@@ -2122,7 +2128,9 @@ async function supportLoadConversations(){
   }
 }
 
-$("supportRefreshBtn").onclick=supportLoadConversations;
+if($("supportRefreshBtn")){
+  $("supportRefreshBtn").onclick=supportLoadConversations;
+}
 // OPEN SUPPORT CONVERSATION
 
 async function supportOpenConversation(conversationId,userName="Alora Pay User"){
@@ -2290,7 +2298,9 @@ async function supportAddAgent(){
   }
 }
 
-$("supportAddAgentBtn").onclick=supportAddAgent;
+if($("supportAddAgentBtn")){
+  $("supportAddAgentBtn").onclick=supportAddAgent;
+}
 // SEND SUPPORT REPLY WITH PHOTO
 
 async function supportSendReply(){
@@ -2387,7 +2397,9 @@ async function supportCloseConversation(){
   }
 }
 
-$("supportCloseChatBtn").onclick=supportCloseConversation;
+if($("supportCloseChatBtn")){
+  $("supportCloseChatBtn").onclick=supportCloseConversation;
+}
 // SUPPORT ADMIN LOGOUT
 
 function supportAdminLogout(){
@@ -2410,8 +2422,12 @@ function supportAdminLogout(){
   $("supportMessages").innerHTML="";
 }
 
-$("supportAdminLogoutBtn").onclick=supportAdminLogout;
-$("supportSendBtn").onclick=supportSendReply;
+if($("supportAdminLogoutBtn")){
+  $("supportAdminLogoutBtn").onclick=supportAdminLogout;
+}
+if($("supportSendBtn")){
+  $("supportSendBtn").onclick=supportSendReply;
+}
 
 start();
 </script>
