@@ -1667,11 +1667,41 @@ function shareReferral(){
  else copyReferral();
 }
 async function loadLeaderboard(){
- try{
-  const r=await api("/api/leaderboard");
-  const list=r.users||r.leaderboard||[];
-  $("leaderList").innerHTML=list.slice(0,10).map((u,i)=>`<div class="rank"><div class="rank-no">${i+1}</div><div class="rank-name">${escapeHTML(u.full_name||"User")}</div><div class="rank-money">${money(u.total_income)}</div></div>`).join("")||'<div class="empty">এখনো Leaderboard Data নেই।</div>';
- }catch(e){$("leaderList").innerHTML='<div class="empty">Leaderboard API Worker-এ যুক্ত করতে হবে।</div>'}
+  const box=$("leaderList");
+
+  if(!box)return;
+
+  box.innerHTML='<div class="empty">Loading Top 10...</div>';
+
+  try{
+    const r=await fetch(API+"/api/leaderboard?time="+Date.now(),{
+      method:"GET",
+      cache:"no-store",
+      headers:{
+        "Authorization":"Bearer "+token
+      }
+    });
+
+    const data=await r.json();
+
+    if(!r.ok||!data.ok){
+      throw new Error(data.error||"Leaderboard load failed");
+    }
+
+    const list=data.users||data.leaderboard||[];
+
+    box.innerHTML=list.slice(0,10).map((u,i)=>`
+      <div class="rank">
+        <div class="rank-no">${i+1}</div>
+        <div class="rank-name">${escapeHTML(u.full_name||"User")}</div>
+        <div class="rank-money">${money(u.total_income)}</div>
+      </div>
+    `).join("")||'<div class="empty">এখনো Leaderboard Data নেই।</div>';
+
+  }catch(e){
+    console.error("LEADERBOARD ERROR:",e);
+    box.innerHTML='<div class="empty">Leaderboard Error: '+escapeHTML(e.message)+'</div>';
+  }
 }
 async function requestWithdraw(){
  const amount=Number($("withdrawAmount").value);
