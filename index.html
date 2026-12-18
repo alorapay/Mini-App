@@ -2077,7 +2077,10 @@ async function supportSendReply(){
     $("supportReply").value="";
     $("supportImage").value="";
 
-    await supportOpenConversation(supportConversationId);
+    await supportOpenConversation(
+  supportConversationId,
+  $("supportChatUser").textContent.replace("👤 ","")
+);
     await supportLoadConversations();
 
   }catch(error){
