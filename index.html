@@ -839,9 +839,13 @@ Admin যাচাই করে Request Approve/Reject করবেন।
   </div>
 </section>
 <section id="support" class="screen">
+  
   <div class="row">
     <h2>💬 Live Support</h2>
-    <button class="link" onclick="show('profile')">Back</button>
+    <div style="display:flex;gap:6px">
+      <button class="link" onclick="userSupportLoadMessages()">🔄 Refresh</button>
+      <button class="link" onclick="show('profile')">Back</button>
+    </div>
   </div>
 
   <div class="card">
