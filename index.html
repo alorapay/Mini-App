@@ -1856,7 +1856,10 @@ async function supportLoadConversations(){
 
       btn.append(name,msg,unread);
 
-      btn.onclick=()=>supportOpenConversation(c.id);
+      btn.onclick=()=>supportOpenConversation(
+  c.id,
+  c.full_name||"Alora Pay User"
+);
 
       box.appendChild(btn);
     });
@@ -1869,7 +1872,8 @@ async function supportLoadConversations(){
 $("supportRefreshBtn").onclick=supportLoadConversations;
 // OPEN SUPPORT CONVERSATION
 
-async function supportOpenConversation(conversationId){
+async function supportOpenConversation(conversationId,userName="Alora Pay User"){
+  $("supportChatUser").textContent="👤 "+userName;
   supportConversationId=conversationId;
 
   $("supportChatArea").style.display="block";
