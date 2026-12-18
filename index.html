@@ -2015,6 +2015,125 @@ async function supportAddAgent(){
 }
 
 $("supportAddAgentBtn").onclick=supportAddAgent;
+// SEND SUPPORT REPLY WITH PHOTO
+
+async function supportSendReply(){
+  const message=$("supportReply").value.trim();
+  const file=$("supportImage").files[0];
+
+  if(!supportConversationId){
+    alert("আগে একটি Conversation Open করুন");
+    return;
+  }
+
+  if(!message&&!file){
+    alert("Message লিখুন অথবা Photo Select করুন");
+    return;
+  }
+
+  try{
+
+    if(file){
+      const formData=new FormData();
+
+      formData.append("file",file);
+      formData.append("conversation_id",supportConversationId);
+      formData.append("caption",message);
+
+      const res=await fetch(API+"/api/support/admin/upload",{
+        method:"POST",
+        headers:{
+          Authorization:"Bearer "+supportAdminToken
+        },
+        body:formData
+      });
+
+      const data=await res.json();
+
+      if(!res.ok||!data.ok){
+        throw new Error(data.error||"Photo upload failed");
+      }
+
+    }else{
+      await supportApi(
+        "/api/support/admin/message",
+        "POST",
+        {
+          conversation_id:supportConversationId,
+          message:message
+        }
+      );
+    }
+
+    $("supportReply").value="";
+    $("supportImage").value="";
+
+    await supportOpenConversation(supportConversationId);
+    await supportLoadConversations();
+
+  }catch(error){
+    alert(error.message);
+  }
+}
+// CLOSE SUPPORT CONVERSATION
+
+async function supportCloseConversation(){
+  if(!supportConversationId){
+    alert("কোনো Conversation Open নেই");
+    return;
+  }
+
+  if(!confirm("এই Support Chat Close করতে চান?")){
+    return;
+  }
+
+  try{
+    await supportApi(
+      "/api/support/admin/close",
+      "POST",
+      {
+        conversation_id:supportConversationId
+      }
+    );
+
+    alert("Support Chat Closed!");
+
+    supportConversationId="";
+    $("supportChatArea").style.display="none";
+
+    await supportLoadConversations();
+
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+$("supportCloseChatBtn").onclick=supportCloseConversation;
+// SUPPORT ADMIN LOGOUT
+
+function supportAdminLogout(){
+  if(!confirm("আপনি কি Support Admin থেকে Logout করতে চান?")){
+    return;
+  }
+
+  supportAdminToken="";
+  supportAdminRole="";
+  supportConversationId="";
+
+  localStorage.removeItem("alora_support_admin_token");
+
+  $("supportAdminKey").value="";
+  $("supportChatArea").style.display="none";
+  $("supportAdminDashboard").style.display="none";
+  $("supportAdminLogin").style.display="block";
+
+  $("supportConversationList").innerHTML="";
+  $("supportMessages").innerHTML="";
+}
+
+$("supportAdminLogoutBtn").onclick=supportAdminLogout;
+$("supportSendBtn").onclick=supportSendReply;
+
 start();
 </script>
 </body>
