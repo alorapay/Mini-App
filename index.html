@@ -2137,30 +2137,44 @@ async function supportOpenConversation(conversationId,userName="Alora Pay User")
       box.textContent="No messages yet.";
     }
 
-    messages.forEach(m=>{
-      const item=document.createElement("div");
-      item.style.cssText=
-        "padding:10px;margin:8px 0;border-radius:12px;background:#f1eaff";
+    
+messages.forEach(m=>{
+  const isMine=m.sender_type!=="user";
 
-      const sender=document.createElement("b");
-      sender.textContent=
-        m.sender_type==="user"?"👤 User":
-        m.sender_type==="agent"?"👨‍💼 Support Agent":"🛠️ Admin";
+  const row=document.createElement("div");
+  row.className="support-msg-row "+(isMine?"user":"support");
 
-      const message=document.createElement("p");
-      message.textContent=m.message||"";
+  const bubble=document.createElement("div");
+  bubble.className="support-msg-bubble";
 
-      item.append(sender,message);
+  const sender=document.createElement("b");
+  sender.textContent=
+    m.sender_type==="user"?"👤 User":
+    m.sender_type==="agent"?"👨‍💼 Support Agent":"🛠️ Admin";
 
-      if(m.image_url){
-        const img=document.createElement("img");
-        img.src=m.image_url;
-        img.style.cssText="max-width:100%;border-radius:10px;margin-top:8px";
-        item.appendChild(img);
-      }
+  const message=document.createElement("div");
+  message.textContent=m.message||"";
 
-      box.appendChild(item);
-    });
+  bubble.append(sender,message);
+
+  if(m.image_url){
+    const img=document.createElement("img");
+    img.src=m.image_url;
+    img.style.cssText="max-width:100%;border-radius:12px;margin-top:8px";
+    bubble.appendChild(img);
+  }
+
+  const time=document.createElement("small");
+  time.className="support-msg-time";
+  time.textContent=m.created_at
+    ?new Date(m.created_at).toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})
+    :"";
+
+  bubble.appendChild(time);
+  row.appendChild(bubble);
+  box.appendChild(row);
+});
+
 
     box.scrollTop=box.scrollHeight;
 
