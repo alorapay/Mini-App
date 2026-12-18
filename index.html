@@ -1750,12 +1750,28 @@ async function logout(){
 async function start(){
  choosePlan(0);
  await loadConfig();
+
  if(token){
-  try{await loadMe();show("home")}
-  catch(e){token="";localStorage.removeItem("alora_token");show("welcome")}
+  try{
+   await loadMe();
+   show("home");
+  }catch(e){
+   token="";
+   localStorage.removeItem("alora_token");
+   show("welcome");
+  }
  }
- const ref=new URLSearchParams(location.search).get("ref");
- if(ref&&$("regRef"))$("regRef").value=ref;
+
+ const params=new URLSearchParams(location.search);
+ const ref=params.get("ref");
+
+ if(ref&&$("regRef")){
+  $("regRef").value=ref;
+ }
+
+ if(params.get("support-admin")==="1"){
+  show("supportAdmin");
+ }
 }
 // ===============================
 // USER LIVE SUPPORT
