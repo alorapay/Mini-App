@@ -764,7 +764,18 @@ Admin যাচাই করে Request Approve/Reject করবেন।
 <div class="item">Referral Code: <b id="profileCode">--</b></div>
 <div class="item">VIP Level: <b id="profileVip">Normal</b></div>
 <button type="button" onclick="show('vip')" class="btn light full">View VIP Membership</button>
-<button type="button" onclick="show('supportAdmin')" class="btn light full">💬 Live Support</button>
+<button type="button" onclick="show('support')" class="btn light full">
+  💬 Live Support
+</button>
+
+<button
+  type="button"
+  id="supportAdminAccess"
+  onclick="show('supportAdmin')"
+  class="btn light full"
+  style="display:none">
+  🛠️ Live Support Admin
+</button>
 <button type="button" onclick="window.open('https://t.me/AloraPayOfficial','_blank')" style="width:100%;display:block;padding:14px;margin:10px 0;border:1px solid #e5d8ff;border-radius:13px;background:#f1eaff;color:#3B14A7;font-size:15px;font-weight:900;">📢 Officials Channel</button>
 <button class="btn light full" onclick="logout()">Logout</button>
 </div>
@@ -783,7 +794,35 @@ Admin যাচাই করে Request Approve/Reject করবেন।
     <div class="empty">Notifications loading...</div>
   </div>
 </section>
+<section id="support" class="screen">
+  <div class="row">
+    <h2>💬 Live Support</h2>
+    <button class="link" onclick="show('profile')">Back</button>
+  </div>
 
+  <div class="card">
+    <p class="muted">আমাদের Support Team-কে Message করুন।</p>
+
+    <div id="userSupportMessages"
+         style="max-height:400px;overflow-y:auto;padding:10px 0">
+      Messages loading...
+    </div>
+
+    <textarea id="userSupportReply"
+      class="input"
+      rows="3"
+      placeholder="Write your message..."></textarea>
+
+    <input id="userSupportImage"
+      class="input"
+      type="file"
+      accept="image/jpeg,image/png,image/webp">
+
+    <button class="btn full" id="userSupportSendBtn">
+      Send Message
+    </button>
+  </div>
+</section>
 <!-- SUPPORT ADMIN PANEL -->
 <section id="supportAdmin" class="screen">
 
