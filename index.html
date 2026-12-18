@@ -1849,7 +1849,7 @@ async function supportLoadConversations(){
       name.textContent=c.full_name||"Alora Pay User";
 
       const msg=document.createElement("div");
-      msg.textContent=c.latest_message||"No messages";
+      msg.textContent=c.last_message||"No messages";
 
       const unread=document.createElement("div");
       unread.textContent="Unread: "+(c.unread_count||0);
