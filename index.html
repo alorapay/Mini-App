@@ -840,13 +840,20 @@ Admin যাচাই করে Request Approve/Reject করবেন।
 </section>
 <section id="support" class="screen">
   
-  <div class="row">
-    <h2>💬 Live Support</h2>
-    <div style="display:flex;gap:6px">
-      <button class="link" onclick="userSupportLoadMessages()">🔄 Refresh</button>
-      <button class="link" onclick="show('profile')">Back</button>
-    </div>
+  
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:10px">
+  <h2 style="margin:0">💬 Live Support</h2>
+
+  <div style="display:flex;gap:8px;align-items:center">
+    <button onclick="userSupportLoadMessages()" style="border:0;border-radius:12px;padding:10px 12px;background:#f1eaff;color:#3B14A7;font-weight:800">
+      🔄
+    </button>
+
+    <button onclick="show('profile')" style="border:0;border-radius:12px;padding:10px 14px;background:#3B14A7;color:white;font-weight:800">
+      ← Back
+    </button>
   </div>
+</div>
 
   <div class="card">
     <p class="muted">আমাদের Support Team-কে Message করুন।</p>
