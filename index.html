@@ -1733,7 +1733,7 @@ async function supportOwnerLogin(){
     const result=await fetch(API+"/api/support/admin/login",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({admin_key:key})
+      body:JSON.stringify({key:key})
     });
 
     const data=await result.json();
