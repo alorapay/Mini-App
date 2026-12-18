@@ -353,6 +353,50 @@ header strong{font-size:22px}.screen{display:none;padding:16px}.screen.active{di
   justify-content:center;
   border:2px solid #fff;
 }
+/* MESSENGER STYLE SUPPORT CHAT */
+
+.support-msg-row{
+  display:flex;
+  width:100%;
+  margin:10px 0;
+}
+
+.support-msg-row.user{
+  justify-content:flex-end;
+}
+
+.support-msg-row.support{
+  justify-content:flex-start;
+}
+
+.support-msg-bubble{
+  max-width:78%;
+  padding:11px 15px;
+  border-radius:18px;
+  font-size:15px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.support-msg-row.user .support-msg-bubble{
+  background:#2878F0;
+  color:#fff;
+  border-bottom-right-radius:5px;
+}
+
+.support-msg-row.support .support-msg-bubble{
+  background:#EDE5FA;
+  color:#321B50;
+  border-bottom-left-radius:5px;
+}
+
+.support-msg-time{
+  display:block;
+  font-size:10px;
+  margin-top:5px;
+  opacity:.7;
+  text-align:right;
+}
 </style>
 </head>
 <body>
