@@ -1757,6 +1757,138 @@ async function start(){
  const ref=new URLSearchParams(location.search).get("ref");
  if(ref&&$("regRef"))$("regRef").value=ref;
 }
+
+// ===============================
+// USER LIVE SUPPORT
+// ===============================
+
+async function userSupportLoadMessages(){
+  const box=$("userSupportMessages");
+  box.textContent="Loading messages...";
+
+  if(!token){
+    box.textContent="প্রথমে Login করুন।";
+    return;
+  }
+
+  try{
+    const res=await fetch(API+"/api/support/messages",{
+      headers:{
+        Authorization:"Bearer "+token
+      }
+    });
+
+    const data=await res.json();
+
+    if(!res.ok||!data.ok){
+      throw new Error(data.error||"Messages load failed");
+    }
+
+    const messages=data.messages||[];
+    box.innerHTML="";
+
+    if(!messages.length){
+      box.textContent="No messages yet. Send us a message!";
+      return;
+    }
+
+    messages.forEach(m=>{
+      const item=document.createElement("div");
+      item.style.cssText=
+        "padding:10px;margin:8px 0;border-radius:12px;background:#f1eaff";
+
+      const sender=document.createElement("b");
+      sender.textContent=
+        m.sender_type==="user"?"👤 You":"🛠️ Support Team";
+
+      const message=document.createElement("p");
+      message.textContent=m.message||"";
+
+      item.append(sender,message);
+
+      if(m.image_url){
+        const img=document.createElement("img");
+        img.src=m.image_url;
+        img.style.cssText=
+          "max-width:100%;border-radius:10px;margin-top:8px";
+        item.appendChild(img);
+      }
+
+      box.appendChild(item);
+    });
+
+    box.scrollTop=box.scrollHeight;
+
+  }catch(error){
+    box.textContent=error.message;
+  }
+}
+
+async function userSupportSend(){
+  const message=$("userSupportReply").value.trim();
+  const file=$("userSupportImage").files[0];
+
+  if(!message&&!file){
+    alert("Message লিখুন অথবা Photo Select করুন");
+    return;
+  }
+
+  const btn=$("userSupportSendBtn");
+  btn.disabled=true;
+  btn.textContent="Sending...";
+
+  try{
+    if(file){
+      const formData=new FormData();
+      formData.append("file",file);
+      formData.append("caption",message);
+
+      const res=await fetch(API+"/api/support/upload",{
+        method:"POST",
+        headers:{
+          Authorization:"Bearer "+token
+        },
+        body:formData
+      });
+
+      const data=await res.json();
+
+      if(!res.ok||!data.ok){
+        throw new Error(data.error||"Photo upload failed");
+      }
+
+    }else{
+      const res=await fetch(API+"/api/support/message",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          Authorization:"Bearer "+token
+        },
+        body:JSON.stringify({message})
+      });
+
+      const data=await res.json();
+
+      if(!res.ok||!data.ok){
+        throw new Error(data.error||"Message send failed");
+      }
+    }
+
+    $("userSupportReply").value="";
+    $("userSupportImage").value="";
+
+    await userSupportLoadMessages();
+
+  }catch(error){
+    alert(error.message);
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Send Message";
+  }
+}
+
+$("userSupportSendBtn").onclick=userSupportSend;
+
 // ===============================
 // LIVE SUPPORT ADMIN LOGIN
 // ===============================
