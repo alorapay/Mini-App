@@ -1851,32 +1851,43 @@ async function userSupportLoadMessages(){
       return;
     }
 
-    messages.forEach(m=>{
-      const item=document.createElement("div");
-      item.style.cssText=
-        "padding:10px;margin:8px 0;border-radius:12px;background:#f1eaff";
+    
+messages.forEach(m=>{
+  const isUser=m.sender_type==="user";
 
-      const sender=document.createElement("b");
-      sender.textContent=
-        m.sender_type==="user"?"👤 You":"🛠️ Support Team";
+  const row=document.createElement("div");
+  row.className="support-msg-row "+(isUser?"user":"support");
 
-      const message=document.createElement("p");
-      message.textContent=m.message||"";
+  const bubble=document.createElement("div");
+  bubble.className="support-msg-bubble";
 
-      item.append(sender,message);
+  const sender=document.createElement("b");
+  sender.textContent=isUser?"👤 You":"🛠️ Support Team";
 
-      if(m.image_url){
-        const img=document.createElement("img");
-        img.src=m.image_url;
-        img.style.cssText=
-          "max-width:100%;border-radius:10px;margin-top:8px";
-        item.appendChild(img);
-      }
+  const message=document.createElement("div");
+  message.textContent=m.message||"";
 
-      box.appendChild(item);
-    });
+  bubble.append(sender,message);
 
-    box.scrollTop=box.scrollHeight;
+  if(m.image_url){
+    const img=document.createElement("img");
+    img.src=m.image_url;
+    img.style.cssText="max-width:100%;border-radius:12px;margin-top:8px";
+    bubble.appendChild(img);
+  }
+
+  const time=document.createElement("small");
+  time.className="support-msg-time";
+  time.textContent=m.created_at
+    ?new Date(m.created_at).toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})
+    :"";
+
+  bubble.appendChild(time);
+  row.appendChild(bubble);
+  box.appendChild(row);
+});
+
+box.scrollTop=box.scrollHeight;
 
   }catch(error){
     box.textContent=error.message;
